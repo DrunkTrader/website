@@ -22,23 +22,31 @@ from urllib.request import Request, urlopen
 # Set the GitHub account and control project visibility here.
 github_username = "drunktrader"
 project_settings = {
-    # Featured
-    "FixEngine": {"visible": True, "featured": True},   #1
-    "discord-vault": {"visible": True, "featured": True},   #2
-    "redisCLI": {"visible": True, "featured": True},    #3
-    "options-pricing-model": {"visible": True, "featured": True},   #4
-    
+    # Featured (displayed in order of last push, not in this order)
+    "oxide": {"visible": True, "featured": True},
+    "discord-vault": {"visible": True, "featured": True},
+    "polycrab": {"visible": True, "featured": True},
+    "FixEngine": {"visible": True, "featured": True},
+
     # Non-featured & visible
-    "zyn": {"visible": True, "featured": False},                        #5
-    "website": {"visible": True, "featured": False},                    #6
-    "yt-focustube": {"visible": True, "featured": False},               #7
-    "clipIt": {"visible": True, "featured": False},                     #8
-    "aStar-algorithm": {"visible": True, "featured": False},            #9
-    "tradingview-data-fetcher": {"visible": True, "featured": False},   #10
-    "black-scholes-model": {"visible": True, "featured": False},        #11
-    "blochain": {"visible": True, "featured": False},        #12
-    
+    "courage": {"visible": True, "featured": False},
+    "rigged_audio": {"visible": True, "featured": False},
+    "google-style-skills": {"visible": True, "featured": False},
+    "fast-ignore-rs": {"visible": True, "featured": False},
+    "lazy_clipper": {"visible": True, "featured": False},
+    "redisCLI": {"visible": True, "featured": False},
+    "options-pricing-model": {"visible": True, "featured": False},
+    "zyn": {"visible": True, "featured": False},
+    "website": {"visible": True, "featured": False},
+    "yt-focustube": {"visible": True, "featured": False},
+    "clipIt": {"visible": True, "featured": False},
+    "aStar-algorithm": {"visible": True, "featured": False},
+    "tradingview-data-fetcher": {"visible": True, "featured": False},
+    "black-scholes-model": {"visible": True, "featured": False},
+    "blockchain": {"visible": True, "featured": False},
+
     # Non-featured & hidden
+    "ollama-on-kaggle": {"visible": False, "featured": False},
     "drunktrader": {"visible": False, "featured": False},       #13
     "auto-git-committer": {"visible": False, "featured": False},    #14
     "what-im-learning": {"visible": False, "featured": False},  #15
