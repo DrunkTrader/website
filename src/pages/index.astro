@@ -8,11 +8,14 @@ import VaultDemo from '../components/VaultDemo.astro';
 import Pulls from '../components/Pulls.astro';
 import RepoList from '../components/RepoList.astro';
 import PostList from '../components/PostList.astro';
+import Chip from '../components/Chip.astro';
 import Icon from '../components/Icon.astro';
 import portraitFile from '../assets/portrait.jpg';
 import polycrab from '../assets/polycrab.png';
 import lazyClipper from '../assets/lazy-clipper.png';
 import pudding from '../assets/pudding.png';
+import puddingIcon from '../assets/pudding-icon.png';
+import riggedAudioIcon from '../assets/rigged-audio-icon.png';
 import riggedAudio from '../assets/rigged-audio.png';
 import { count, pulls, repos } from '../pulls';
 import { agents, experience, projects, site } from '../site';
@@ -21,6 +24,7 @@ import { getPosts } from '../posts';
 const portrait = await getImage({ src: portraitFile, width: 480, format: 'webp' });
 const posts = await getPosts();
 const repo = (name: string) => `${site.socials.GitHub}/${name}`;
+const logo = { width: 64, height: 64, alt: '', loading: 'eager' } as const;
 const shot = { widths: [360, 720], sizes: '(min-width: 640px) 340px, 90vw' };
 
 const facts = [
@@ -46,14 +50,17 @@ const facts = [
     <div class="intro">
       <p>
         I turn minor inconveniences into GitHub repos. I write <b>Python, TypeScript, C++ and Rust</b>, mostly AI tools, backend systems and desktop
-        apps. <a href={repo('rigged_audio')}>Rigged Audio</a> splits songs into stems, <a href={repo('pudding')}>Pudding</a> types what you say,
-        {' '}<a href={repo('FixEngine')}>FlooFIX</a> parses the protocol stock exchanges speak, and <a href={repo('discord-vault')}>DiscordVault</a> hides
-        encrypted files in PNGs.
+        apps. <Chip href={repo('rigged_audio')} label="Rigged Audio"><Image src={riggedAudioIcon} {...logo} /></Chip> splits songs into stems,
+        {' '}<Chip href={repo('pudding')} label="Pudding"><Image src={puddingIcon} {...logo} /></Chip> types what you say,
+        {' '}<Chip href={repo('FixEngine')} label="FlooFIX"><Icon name="candles" /></Chip> parses the protocol stock exchanges speak, and
+        {' '}<Chip href={repo('discord-vault')} label="DiscordVault"><Icon name="lock" /></Chip> hides encrypted files in PNGs.
       </p>
       <p>
-        I maintain <a href="https://github.com/ShogunLabs/augur">Augur</a>, an IPO data pipeline at ShogunLabs, and fix bugs in
-        {' '}<a href="#open-source">other people's projects</a>, including ros2_control, OpenLoco and pkg.bot. I also build with
-        {' '}<a href="#ai-agents">AI agents</a>.
+        I maintain <Chip href="https://github.com/ShogunLabs/augur" label="Augur"><Icon name="bars" /></Chip>, an IPO data pipeline at ShogunLabs, and fix bugs in
+        {' '}<Chip href="#open-source" label="other people's projects">
+          {['ros-controls', 'OpenLoco', 'knadh'].map((owner) => <img src={`/avatars/${owner}.png`} width="20" height="20" alt="" />)}
+        </Chip>, including ros2_control, OpenLoco and pkg.bot. I also build with
+        {' '}<Chip href="#ai-agents" label="AI agents"><Icon name="bot" /></Chip>.
       </p>
     </div>
     <ul class="facts">

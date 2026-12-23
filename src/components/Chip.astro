@@ -1,0 +1,6 @@
+---
+/** An inline link with an icon in front, for naming a project in the middle of a sentence. The icon goes in the slot. */
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<a class="chip" href={href}><span class="mark"><slot /></span>{label}</a>

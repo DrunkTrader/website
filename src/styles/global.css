@@ -118,9 +118,25 @@ button.button.quiet { min-width: 7.25rem; }
 [data-theme='light'] .portrait img { filter: none; mix-blend-mode: multiply; }
 .js .portrait img { opacity: 0; }
 .portrait canvas { touch-action: pan-y; }
-.intro { margin-top: 1.75rem; color: var(--muted); font-size: 1rem; line-height: 1.7; }
-.intro p + p { margin-top: 1rem; }
-.intro :is(a, b) { color: var(--fg); font-weight: 500; }
+.intro { margin-top: 1.5rem; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.intro p + p { margin-top: 0.75rem; }
+.intro b { color: var(--fg); font-weight: 500; }
+
+/* A project named in a sentence. It keeps the line height, so the paragraph stays even. */
+.chip {
+  display: inline-block; padding: 0 0.5rem 0 0.25rem; border-radius: 0.5rem; background: var(--surface); color: var(--fg);
+  font-size: 0.9375rem; font-weight: 500; line-height: 1.5rem; white-space: nowrap; text-decoration: none; transition: background-color 0.2s;
+}
+.chip:hover { background: var(--raised); }
+.mark { display: inline-flex; margin-right: 0.3125rem; vertical-align: -0.1875rem; transition: rotate 0.4s var(--out), scale 0.4s var(--out); }
+.mark > * { width: 1.125rem; height: 1.125rem; border-radius: 0.3125rem; }
+.mark img { background: #fff; }
+.mark img + img { margin-left: -0.1875rem; box-shadow: 0 0 0 2px var(--surface); }
+.mark .icon { padding: 0.1875rem; stroke-width: 2.5; background: color-mix(in srgb, currentColor 18%, transparent); }
+.chip:hover .mark { rotate: -8deg; scale: 1.15; }
+.icon.candles { color: var(--blue); }
+.icon.lock { color: var(--violet); }
+.icon.bars { color: var(--amber); }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 1.5rem; }
 .facts a { display: block; height: 100%; padding: 0.75rem; border-radius: 1rem; background: var(--surface); text-decoration: none; transition: background-color 0.2s; }
 .facts a:hover { background: var(--raised); }

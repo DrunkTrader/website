@@ -9,7 +9,7 @@ Neutral greys, dark by default, with a light theme on the toggle. Colour only ca
 - green: open pull requests, added lines, a valid FIX message, "Open to work", and portrait dots that are out of place
 - violet: merged pull requests
 - red: removed lines and a rejected FIX message
-- blue and amber: the last two fact icons only
+- small icon tiles, in the facts and in chips, may use any of the tints to tell one project from another
 
 ## Type
 
@@ -19,6 +19,7 @@ Geist for everything. Geist Mono only for small facts: section labels, dates, st
 
 - The column is 42.5rem. Section labels are small mono text with a count.
 - Cards have 1.125rem corners and hold an inset frame with a caption below. A `wide` card holds something the visitor can use.
+- A project named in the summary is a `.chip`: its own logo or a drawn icon, then the name. Other links in running text are underlined.
 - Lists use `.row`. They bleed 0.75rem past the column so their text lines up with it.
 - The dock holds social links and copy email.
 
