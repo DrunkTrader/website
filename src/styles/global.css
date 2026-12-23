@@ -126,7 +126,10 @@ section > h2 { padding-bottom: 1rem; margin-bottom: 1.75rem; background: linear-
       background:
         linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 2px no-repeat,
         linear-gradient(var(--pencil), var(--pencil)) 0 100% / 100% 2px no-repeat;
-      animation: ink linear both;
+      /* Longhands on purpose: the minifier folds the timeline into the shorthand, which browsers reject. */
+      animation-name: ink;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 20% cover 38%;
     }
@@ -271,7 +274,14 @@ footer h2 { font-size: clamp(1.75rem, 1rem + 4.6vw, 4.5rem); max-width: 14ch; ma
   /* On a phone the hero has its own buttons, so the dock waits until they scroll away. */
   @supports (animation-timeline: scroll()) {
     @media (max-width: 50rem) {
-      body:has(.hero) .dock { animation: rise linear both; animation-timeline: scroll(); animation-range: 8rem 20rem; }
+      body:has(.hero) .dock {
+        animation-duration: auto;
+        animation-delay: 0s;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll();
+        animation-range: 8rem 20rem;
+      }
     }
   }
 }
