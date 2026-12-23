@@ -97,7 +97,7 @@ a:hover { text-decoration-color: currentColor; }
 [data-theme='light'] .theme svg { rotate: 180deg; }
 
 /* Buttons */
-.actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.5rem; }
 .button { display: inline-block; padding: 0.5rem 1.125rem; border: 0; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 0.9375rem; font-weight: 500; line-height: 1.5; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.2s, scale 0.15s var(--out); }
 .button:hover { background: color-mix(in srgb, var(--fg) 86%, var(--bg)); }
 button.button.quiet { min-width: 7.25rem; }
@@ -106,13 +106,14 @@ button.button.quiet { min-width: 7.25rem; }
 .button:active { scale: 0.96; }
 
 /* Hero */
-.who { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: end; gap: 1rem; }
+/* The portrait takes the height left over by the rest of the hero, so the buttons are on the first screen. */
+.who { --portrait: clamp(9rem, 100svh - 33rem, 17rem); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--portrait) - 2rem); align-items: end; gap: 1rem; }
 .who p { color: var(--muted); }
 .who h1 + p { margin-block: 0.25rem 1rem; }
 .status { display: inline-block; padding: 0.3125rem 0.875rem; border-radius: 999px; background: var(--surface); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .status > :first-child { margin-right: 0.375rem; color: var(--fg); font-weight: 500; }
 .status > :first-child::before { content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem; border-radius: 50%; background: var(--green); }
-.portrait { position: relative; aspect-ratio: 1; margin-right: -2rem; }
+.portrait { position: relative; width: var(--portrait); aspect-ratio: 1; }
 .portrait > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait img { filter: invert(1); mix-blend-mode: screen; }
 [data-theme='light'] .portrait img { filter: none; mix-blend-mode: multiply; }
@@ -342,10 +343,14 @@ footer p { color: var(--muted); }
 @keyframes open { from { clip-path: circle(0 at var(--drop)); } to { clip-path: circle(150vmax at var(--drop)); } }
 
 @media (max-width: 75rem) { .toc { display: none; } }
-@media (max-width: 46rem) { .portrait { margin-right: 0; } }
+@media (max-width: 46rem) { .who { grid-template-columns: minmax(0, 1fr) var(--portrait); } }
 @media (max-width: 40rem) {
-  .who { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-  .portrait { order: -1; width: 13rem; margin-left: -0.75rem; }
+  .who { --portrait: clamp(5rem, 100vw - 15.75rem, 8.5rem); gap: 0.25rem; }
+  .portrait { margin-left: auto; }
+  [data-clock] { display: none; }
+  .hero { display: flex; flex-direction: column; }
+  .hero .actions { order: 1; margin-top: 1.25rem; }
+  .facts { order: 2; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .vault { grid-template: none; row-gap: 0; }
