@@ -13,12 +13,6 @@ const filters = [
   ['merged', 'Merged', count('merged')],
   ['open', 'Open', count('open')],
 ] as const;
-
-/** 'fix(ui): correct ids' reads as 'Correct ids'. */
-const clean = (title: string) => {
-  const text = title.replace(/^(fix|feat|docs|test|chore|refactor|perf|build|ci)\s*(\([^)]*\)|#\d+)?\s*:\s*/i, '').trim();
-  return text[0]!.toUpperCase() + text.slice(1);
-};
 ---
 <form class="filters">
   <fieldset>
@@ -40,7 +34,7 @@ const clean = (title: string) => {
     <li class="row" data-state={pull.state} data-repo={pull.repo} style={`--name: pull-${i}`}>
       <Marker state={pull.state} />
       <div>
-        <a class="title cover" href={pull.url}>{clean(pull.title)}</a>
+        <a class="title cover" href={pull.url}>{pull.title}</a>
         <p>{pull.repo}<span class="sr">, {pull.state}</span></p>
       </div>
       <span class="diff"><ins>+{pull.additions}</ins> <del>−{pull.deletions}</del></span>
@@ -51,7 +45,7 @@ const clean = (title: string) => {
 <p class="none" hidden>Nothing here yet for that project.</p>
 <div class="after">
   <button class="button quiet more" type="button" aria-controls="pulls">Show all</button>
-  <a href={`https://github.com/search?q=${encodeURIComponent(`is:pr author:${github.user} ${github.excludeOwners.map((owner) => `-user:${owner}`).join(' ')}`)}&type=pullrequests`}>See them on GitHub</a>
+  <a href={`https://github.com/search?q=${encodeURIComponent(`is:pr is:merged author:${github.user} ${github.excludeOwners.map((owner) => `-user:${owner}`).join(' ')}`)}&type=pullrequests`}>Merged ones on GitHub</a>
 </div>
 <script>
   import { transition } from '../scripts/base';

@@ -51,6 +51,8 @@ const pulls = (['merged', 'open'] as const)
     })),
   )
   .sort((a, b) => b.date.localeCompare(a.date));
+if (!pulls.length) throw new Error('GitHub returned no pull requests. Keeping the last snapshot.');
+
 const repos = data.user.repositories.nodes.map((repo: any) => ({
   name: repo.name,
   description: repo.description ?? '',

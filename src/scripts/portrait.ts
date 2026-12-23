@@ -92,7 +92,6 @@ const wake = () => (frame ||= requestAnimationFrame(draw));
 
 await image.decode();
 sample();
-image.parentElement!.classList.add('drawn');
 start = calm.matches ? -1e6 : performance.now();
 wake();
 
