@@ -1,0 +1,11 @@
+---
+interface Props { id: string; label: string; count?: string | number; href?: string; link?: string }
+const { id, label, count, href, link } = Astro.props;
+---
+<section id={id}>
+  <header>
+    <h2>{label}{count !== undefined && <span> / {count}</span>}</h2>
+    {href && <a href={href}>{link}</a>}
+  </header>
+  <slot />
+</section>

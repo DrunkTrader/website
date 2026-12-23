@@ -18,11 +18,10 @@ export default defineConfig({
     ...Object.fromEntries(toPosts.map((path) => [`/${path}`, '/posts/'])),
   },
   fonts: [
-    { ...latin, name: 'Dela Gothic One', cssVariable: '--font-display', weights: [400], fallbacks: ['sans-serif'] },
-    { ...latin, name: 'Hanken Grotesk', cssVariable: '--font-text', weights: ['100 900'], styles: ['normal', 'italic'], fallbacks: ['sans-serif'] },
-    { ...latin, name: 'Commit Mono', cssVariable: '--font-code', weights: [400, 700], styles: ['normal'], fallbacks: ['monospace'] },
+    { ...latin, name: 'Geist', cssVariable: '--font-sans', weights: ['100 900'], styles: ['normal'], fallbacks: ['sans-serif'] },
+    { ...latin, name: 'Geist Mono', cssVariable: '--font-mono', weights: ['100 900'], styles: ['normal'], fallbacks: ['monospace'] },
   ],
   markdown: {
-    shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-dimmed' }, defaultColor: false },
+    shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-default' }, defaultColor: false },
   },
 });

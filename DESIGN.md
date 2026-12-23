@@ -1,35 +1,30 @@
 # Design
 
-Manga artists sketch in blue pencil, then ink over it. The site works the same way, starting from the ink portrait that is Neeraj's avatar.
+One quiet column on near-black, built to be scanned in a minute. References chosen by Neeraj: xevrion.dev and arneshbanerjee.dev. Their structure is welcome here. Their signature toys are not.
 
 ## Colour
 
-Neutral paper and ink, in light and dark. Blue (`--pencil`) is the only hue, and it always means "not settled yet":
+Neutral greys, dark by default, with a light theme on the toggle. Colour only carries meaning, and follows GitHub where GitHub has a convention:
 
-- an open pull request, against solid ink for a merged one
-- "Open to work"
-- a FIX message that fails validation
-- portrait dots that are out of place
-- a link or control under the pointer
-
-Do not use blue as decoration. `--pencil` is for shapes. Text uses `--pencil-text`, which passes AA.
+- green: open pull requests, added lines, a valid FIX message, "Open to work", and portrait dots that are out of place
+- violet: merged pull requests
+- red: removed lines and a rejected FIX message
+- blue and amber: the last two fact icons only
 
 ## Type
 
-- Dela Gothic One: name, headings, project and post titles.
-- Hanken Grotesk: everything else.
-- Commit Mono: code, FIX values and diff counts only.
+Geist for everything. Geist Mono only for small facts: section labels, dates, stacks, repository names, diffs and code.
 
 ## Layout
 
-- Work is a manga page. Panels have square 2px ink borders, narrow gutters side by side and wide gutters between rows.
-- The dock floats at the bottom of every page: social links, copy email, and AI agents. It is square and inked like a panel.
-- Every other list uses `.row`: title and text on the left, date on the right.
-- Dots carry data: portrait darkness, one encrypted byte, one pull request state.
+- The column is 42.5rem. Section labels are small mono text with a count.
+- Cards have 1.125rem corners and hold an inset frame with a caption below. A `wide` card holds something the visitor can use.
+- Lists use `.row`. They bleed 0.75rem past the column so their text lines up with it.
+- The dock holds social links, copy email, and AI agents.
 
 ## Motion
 
-- One authored moment: the portrait is pencilled, then inked, and the pointer blows it around.
-- Section rules are pencilled, then inked, as they scroll in.
-- View transitions cover the rest: filtered rows slide, a post title travels from the list to its page, and a theme change spreads from its button.
-- With reduced motion the portrait is already inked and nothing travels.
+- The portrait's dots fly in and settle, and the pointer blows them around.
+- `.glide` is one highlight that slides to the child being pointed at or checked. Lists, filters and the dock share it.
+- View transitions slide filtered rows, carry a post title to its page, and open a new theme from its button.
+- With reduced motion the portrait is already settled and nothing travels.

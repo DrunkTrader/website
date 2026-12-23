@@ -1,112 +1,138 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Panel from '../components/Panel.astro';
+import Section from '../components/Section.astro';
+import Project from '../components/Project.astro';
 import FixDemo from '../components/FixDemo.astro';
 import VaultDemo from '../components/VaultDemo.astro';
 import Pulls from '../components/Pulls.astro';
 import RepoList from '../components/RepoList.astro';
 import PostList from '../components/PostList.astro';
-import Marker from '../components/Marker.astro';
+import Icon from '../components/Icon.astro';
 import portraitFile from '../assets/portrait.jpg';
 import polycrab from '../assets/polycrab.png';
 import lazyClipper from '../assets/lazy-clipper.png';
 import oxide from '../assets/oxide.webp';
-import { agents, experience, site } from '../site';
+import riggedAudio from '../assets/rigged-audio.png';
+import { count, pulls, repos } from '../pulls';
+import { agents, experience, projects, site } from '../site';
+import { getPosts } from '../posts';
 
 const portrait = await getImage({ src: portraitFile, width: 480, format: 'webp' });
+const posts = await getPosts();
 const repo = (name: string) => `${site.socials.GitHub}/${name}`;
-const shot = { widths: [480, 800, 1200], sizes: '(min-width: 800px) 600px, 95vw' };
+const shot = { widths: [360, 720], sizes: '(min-width: 640px) 340px, 90vw' };
+
+const facts = [
+  { icon: 'merged', value: count('merged'), text: 'pull requests merged upstream', href: '#open-source' },
+  { icon: 'open', value: count('open'), text: 'pull requests in review', href: '#open-source' },
+  { icon: 'repos', value: repos.length, text: 'outside projects I sent code to', href: '#open-source' },
+  { icon: 'code', value: '1,614', text: 'top LeetCode rating, in C++', href: '#work' },
+] as const;
 ---
 <Base>
   <section class="hero">
-    <div class="portrait">
-      <img src={portrait.src} width="480" height="480" alt="Ink drawing of a man with wind-blown hair, his eyes blurred out" />
-      <canvas aria-hidden="true"></canvas>
+    <div class="who">
+      <div>
+        <h1>Neeraj Kumar</h1>
+        <p>Software engineer</p>
+        <p class="status"><span>Open to work</span> New Delhi<span data-clock></span></p>
+      </div>
+      <div class="portrait">
+        <img src={portrait.src} width="480" height="480" alt="Ink drawing of a man with wind-blown hair, his eyes blurred out" />
+        <canvas aria-hidden="true"></canvas>
+      </div>
     </div>
     <div class="intro">
-      <h1>Neeraj Kumar</h1>
-      <p class="lead">I turn minor inconveniences into GitHub repos.</p>
       <p>
-        I am a software engineer in New Delhi. I write C++, Rust and Python, mostly backend systems and tools that sit close to the machine.
-        I also fix bugs in other people's projects, including OpenLoco, ros2_control and pkg.bot.
+        I turn minor inconveniences into GitHub repos. I write <b>C++, Rust and Python</b>, mostly backend systems and tools that sit close to the
+        machine. <a href={repo('FixEngine')}>FlooFIX</a> parses the protocol stock exchanges speak,
+        {' '}<a href={repo('discord-vault')}>DiscordVault</a> hides encrypted files in PNGs, and <a href={repo('oxide')}>Oxide</a> makes the text in your
+        screenshots searchable.
       </p>
-      <p class="status"><Marker state="open" /> Open to work</p>
-      <div class="actions">
-        <a class="button" href={site.resume}>Read my resume</a>
-        <button class="button quiet" type="button" data-copy={site.email}>Copy my email</button>
-      </div>
+      <p>
+        I also fix bugs in <a href="#open-source">other people's projects</a>, including OpenLoco, ros2_control and pkg.bot, and I build with
+        {' '}<a href="#ai-agents">AI agents</a>.
+      </p>
+    </div>
+    <ul class="facts">
+      {facts.map(({ icon, value, text, href }) => (
+        <li><a href={href}><Icon name={icon} /><b>{value}</b><span>{text}</span></a></li>
+      ))}
+    </ul>
+    <div class="actions">
+      <a class="button" href={site.resume}>Resume</a>
+      <a class="button quiet" href={`mailto:${site.email}`}>Say hi</a>
     </div>
   </section>
 
-  <section id="work">
-    <h2>Work</h2>
-    <div class="panels">
-      <Panel title="FlooFIX" href={repo('FixEngine')} stack="C++20" span={12}>
+  <Section id="projects" label="projects" count={Object.keys(projects).length} href="/projects/" link="All projects">
+    <div class="cards">
+      <Project title="FlooFIX" href={repo('FixEngine')} stack="C++20" wide>
         <FixDemo slot="media" />
         <p>
           A parser and validator for FIX, the protocol stock exchanges speak. A parsed message sits in fixed-size storage, so it needs no heap allocation.
-          The demo runs the same checks in your browser. FlooFIX is still in development and is not a complete session engine.
+          The demo runs the same checks in your browser. Still in development, and not a complete session engine.
         </p>
-      </Panel>
-      <Panel title="DiscordVault" href={repo('discord-vault')} stack="Python" span={5}>
-        <VaultDemo slot="media" />
-        <p>Stores encrypted files on Discord, disguised as PNGs. Each dot above is one real AES-256-GCM byte. Every keystroke changes all of them.</p>
-      </Panel>
-      <Panel title="PolyCrab" href={repo('polycrab')} stack="Rust" span={7}>
+      </Project>
+      <Project title="PolyCrab" href={repo('polycrab')} stack="Rust">
         <Image slot="media" src={polycrab} alt="PolyCrab terminal dashboard with session metrics, open positions and risk limits" {...shot} />
-        <p>Copies trades on Polymarket from the terminal. Orders are simulated unless you switch live mode on, with exposure caps and a circuit breaker.</p>
-      </Panel>
-      <Panel title="LazyClipper" href={repo('lazy_clipper')} stack="Python, FastAPI, PostgreSQL" span={7}>
-        <Image slot="media" src={lazyClipper} alt="LazyClipper workspace with a video URL field and a processed project" {...shot} />
-        <p>Paste a long YouTube video and get the moments worth keeping. Whisper transcribes it, an LLM ranks the moments, and FFmpeg renders captioned vertical clips.</p>
-      </Panel>
-      <Panel title="Oxide" href={repo('oxide')} stack="Rust" span={5}>
+        <p>Copies trades on Polymarket from the terminal. Simulated unless you switch live mode on, with exposure caps and a circuit breaker.</p>
+      </Project>
+      <Project title="Oxide" href={repo('oxide')} stack="Rust">
         <Image slot="media" src={oxide} alt="Oxide logo, a violet crystal holding a page of notes" style="object-position: center" {...shot} />
-        <p>Notes and screenshots in one native app, with the text inside every screenshot searchable. It skips the capture when your password manager is in focus.</p>
-      </Panel>
+        <p>Notes and screenshots in one native app, all searchable. Skips the capture when your password manager is in focus.</p>
+      </Project>
+      <Project title="DiscordVault" href={repo('discord-vault')} stack="Python" wide>
+        <VaultDemo slot="media" />
+        <p>Stores encrypted files on Discord, disguised as PNGs. Each dot is one real AES-256-GCM byte. Every keystroke changes all of them.</p>
+      </Project>
+      <Project title="LazyClipper" href={repo('lazy_clipper')} stack="Python">
+        <Image slot="media" src={lazyClipper} alt="LazyClipper workspace with a video URL field and a processed project" {...shot} />
+        <p>Paste a long YouTube video and get the moments worth keeping, ranked by an LLM and rendered as captioned vertical clips.</p>
+      </Project>
+      <Project title="Rigged Audio" href={repo('rigged_audio')} stack="TypeScript">
+        <Image slot="media" src={riggedAudio} alt="Rigged Audio mixer with separate vocals, drums and bass tracks" {...shot} />
+        <p>Splits a song into six stems on your own machine, then lets you mix and export them. No account and no API key.</p>
+      </Project>
     </div>
-    <p class="after"><a href="/projects/">See every project</a></p>
-  </section>
+  </Section>
 
-  <section id="open-source">
-    <h2>Open source</h2>
-    <p class="note">Pull requests to projects I do not own. <Marker state="merged" /> Inked ones are merged. <Marker state="open" /> Pencilled ones are waiting for review.</p>
+  <Section id="open-source" label="open source" count={pulls.length}>
     <Pulls />
-  </section>
+  </Section>
 
-  <section id="ai-agents">
-    <h2>AI agents</h2>
+  <Section id="ai-agents" label="ai agents" count={agents.length}>
     <p class="note">
       I build with coding agents, and most of my larger repos include the instructions I give them. Here is
       {' '}<a href={repo('oxide/blob/HEAD/CLAUDE.md')}>the file from Oxide</a>. I also build tools for agents.
     </p>
     <RepoList names={agents} />
-  </section>
+  </Section>
 
-  <section id="posts">
-    <h2>Posts</h2>
-    <PostList />
-  </section>
-
-  <section id="experience">
-    <h2>Experience</h2>
-    <ul class="rows">
-      {experience.map(({ name, role, dates, text }) => (
-        <li class="row">
-          <div>
-            <h3 class="title">{name}</h3>
-            <p>{role}</p>
-            <p>{text}</p>
-          </div>
-          <span class="meta">{dates}</span>
-        </li>
+  <Section id="work" label="work" count={experience.length}>
+    <div class="rows glide jobs">
+      {experience.map(({ name, role, dates, points }, i) => (
+        <details open={i === 0}>
+          <summary class="row">
+            <div><h3 class="title">{name}</h3><p>{role}</p></div>
+            <span class="meta">{dates}<Icon name="chevron" /></span>
+          </summary>
+          <ul>{points.map((point) => <li>{point}</li>)}</ul>
+        </details>
       ))}
-    </ul>
+    </div>
+  </Section>
+
+  <Section id="posts" label="writing" count={posts.length} href="/posts/atom.xml" link="Atom feed">
+    <PostList />
+  </Section>
+
+  <Section id="off-the-clock" label="off the clock">
     <p class="note">
-      Away from the terminal I play volleyball, go on road trips, cook, and play CS2 or Valorant with friends to
+      Volleyball, road trips, cooking, and CS2 or Valorant with friends. Some of my favourite music is in
       {' '}<a href="https://open.spotify.com/playlist/37i9dQZF1E8MSNepaoFe5Z">this playlist</a>.
     </p>
-  </section>
+  </Section>
 </Base>
 <script src="../scripts/portrait.ts"></script>

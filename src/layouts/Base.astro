@@ -11,7 +11,7 @@ const url = new URL(Astro.url.pathname, site.url).href;
 const imageUrl = new URL(image, site.url).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,19 +31,11 @@ const imageUrl = new URL(image, site.url).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={site.twitter} />
     <meta name="twitter:creator" content={site.twitter} />
-    <Font cssVariable="--font-display" preload />
-    <Font cssVariable="--font-text" preload={[{ style: 'normal' }]} />
-    <Font cssVariable="--font-code" />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
     <script is:inline>
-      {
-        const system = matchMedia('(prefers-color-scheme: dark)');
-        const apply = () => {
-          document.documentElement.dataset.theme = localStorage.getItem('theme') ?? (system.matches ? 'dark' : 'light');
-        };
-        document.documentElement.classList.add('js');
-        apply();
-        system.addEventListener('change', apply);
-      }
+      document.documentElement.classList.add('js');
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'dark';
     </script>
     <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="553af6ec-cb84-448b-b69f-cfc7c3b0ba2c"></script>
   </head>
@@ -52,7 +44,7 @@ const imageUrl = new URL(image, site.url).href;
     <header class="top wrap">
       <a class="wordmark" href="/">drunktrader</a>
       <nav aria-label="Main">
-        <a href="/#work">Work</a>
+        <a href="/#projects">Projects</a>
         <a href="/#open-source">Open source</a>
         <a href="/posts/">Posts</a>
         <a href="/#contact">Contact</a>

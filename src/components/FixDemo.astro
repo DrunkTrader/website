@@ -3,7 +3,7 @@ import { seal, tagNames, validate } from '../fix';
 const message = seal('35=D|49=NEERAJ|56=EXCHANGE|34=7|52=20261224-09:15:00|11=A1|55=INFY|54=1|38=100|40=2|44=1500|');
 const { fields } = validate(message);
 ---
-<div class="demo fix">
+<div class="fix">
   <label for="fix-message">A FIX order. Change any character.</label>
   <textarea id="fix-message" class="code" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off">{message}</textarea>
   <output class="verdict" for="fix-message">Valid message</output>

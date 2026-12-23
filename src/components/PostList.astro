@@ -1,16 +1,16 @@
 ---
 import { getPosts } from '../posts';
-import Date from './Date.astro';
 const posts = await getPosts();
+const month = (date: Date) => date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
-<ul class="rows posts">
+<ul class="rows glide posts">
   {posts.map(({ id, data }) => (
     <li class="row">
+      <time class="meta" datetime={data.date.toISOString().slice(0, 10)}>{data.draft ? 'Draft' : month(data.date)}</time>
       <div>
         <a class="title cover" href={`/posts/${id}/`} style={`view-transition-name: post-${id}`}>{data.title}</a>
         {data.description && <p>{data.description}</p>}
       </div>
-      <span class="meta">{data.draft ? 'Draft' : <Date value={data.date} />}</span>
     </li>
   ))}
 </ul>

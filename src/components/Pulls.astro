@@ -1,21 +1,31 @@
 ---
-import data from '../data/github.json';
+import { count, ownerOf, pulls, repos } from '../pulls';
 import { github } from '../site';
-import Marker from './Marker.astro';
-import Date from './Date.astro';
+import Icon from './Icon.astro';
 
-type State = 'merged' | 'open';
-const pulls = data.pulls as (Omit<(typeof data.pulls)[number], 'state'> & { state: State })[];
-const count = (state: State) => pulls.filter((pull) => pull.state === state).length;
-const repos = [...new Set(pulls.map((pull) => pull.repo))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 const filters = [
   ['all', 'All', pulls.length],
   ['merged', 'Merged', count('merged')],
   ['open', 'Open', count('open')],
 ] as const;
+const day = (date: string) => new Date(date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+const merged = pulls.filter((pull) => pull.state === 'merged').map((pull) => ownerOf(pull.repo));
+const owners = [...new Set(merged)];
+const named = owners.slice(0, 3);
+
+/** Five squares, split between added and deleted lines the way GitHub does it. */
+const squares = ({ additions, deletions }: { additions: number; deletions: number }) => {
+  const green = Math.round((additions / (additions + deletions || 1)) * 5);
+  return Array.from({ length: 5 }, (_, i) => (i < green ? 'add' : 'cut'));
+};
 ---
+<p class="shipped">
+  <span class="logos">{owners.map((owner) => <img class="logo" src={`/avatars/${owner}.png`} width="28" height="28" alt="" loading="lazy" />)}</span>
+  <span>Merged into <b>{named.join(', ')}</b> and {owners.length - named.length} more</span>
+</p>
 <form class="filters">
-  <fieldset>
+  <fieldset class="glide">
     <legend class="sr">Status</legend>
     {filters.map(([value, label, total]) => (
       <label><input type="radio" name="state" value={value} checked={value === 'all'} /><span>{label} <small>{total}</small></span></label>
@@ -29,16 +39,18 @@ const filters = [
     </select>
   </label>
 </form>
-<ul class="rows pulls" id="pulls">
+<ul class="glide pulls" id="pulls">
   {pulls.map((pull, i) => (
     <li class="row" data-state={pull.state} data-repo={pull.repo} style={`--name: pull-${i}`}>
-      <Marker state={pull.state} />
+      <img class="logo" src={`/avatars/${ownerOf(pull.repo)}.png`} width="32" height="32" alt="" loading="lazy" />
       <div>
         <a class="title cover" href={pull.url}>{pull.title}</a>
-        <p>{pull.repo}<span class="sr">, {pull.state}</span></p>
+        <p>
+          <Icon name={pull.state} /><span class="sr">{pull.state}, </span>{pull.repo}
+          <span class="diff"><ins>+{pull.additions}</ins><del>−{pull.deletions}</del>{squares(pull).map((kind) => <i class={kind} />)}</span>
+        </p>
       </div>
-      <span class="diff"><ins>+{pull.additions}</ins> <del>−{pull.deletions}</del></span>
-      <span class="meta"><Date value={pull.date} /></span>
+      <time class="meta" datetime={pull.date.slice(0, 10)}>{day(pull.date)}</time>
     </li>
   ))}
 </ul>

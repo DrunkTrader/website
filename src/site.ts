@@ -51,15 +51,28 @@ export const agents = ['google-style-skills', 'opentoonz_mcp', 'memory-chat-agen
 
 export const experience = [
   {
+    name: 'Open source',
+    role: 'Contributor',
+    dates: '2025 to now',
+    points: [
+      "Fix bugs in other people's C++, Rust and TypeScript projects, such as wrong image IDs in OpenLoco and namespace handling in ros2_control.",
+      'Repaired search tests and the Repology download in pkg.bot, and table recovery after a failed commit in blobasaur.',
+    ],
+  },
+  {
     name: 'Outlier',
     role: 'AI code reviewer and data annotator, remote',
     dates: 'Mar to Apr 2026',
-    text: 'Reviewed AI-generated code for correctness and edge cases, ranked model outputs, and wrote corrected solutions.',
+    points: [
+      'Reviewed AI-generated code for correctness, logic and edge cases.',
+      'Ranked model outputs and pointed out logical errors, slow implementations and inconsistencies.',
+      'Wrote detailed feedback and corrected solutions.',
+    ],
   },
   {
     name: 'Guru Gobind Singh Indraprastha University',
     role: "Bachelor's degree, Automation and Robotics",
     dates: '2022 to 2026',
-    text: 'Solved over 300 LeetCode problems in C++ along the way, with a top rating of 1614. Took third place with the college volleyball team.',
+    points: ['Solved over 300 LeetCode problems in C++, with a top rating of 1614.', 'Took third place with the college volleyball team.'],
   },
 ];

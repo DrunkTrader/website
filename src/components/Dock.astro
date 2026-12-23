@@ -9,7 +9,7 @@ const icons: Record<keyof typeof site.socials, string> = {
 };
 const socials = Object.entries(site.socials) as [keyof typeof icons, string][];
 ---
-<nav class="dock" aria-label="Elsewhere">
+<nav class="dock glide" aria-label="Elsewhere">
   {socials.map(([name, href]) => (
     <a href={href} rel="me">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[name]} /></svg>

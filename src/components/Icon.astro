@@ -1,0 +1,13 @@
+---
+/** Stroke icons on a 24 grid. */
+const icons = {
+  merged: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path pathLength="1" d="M6 21V9a9 9 0 0 0 9 9"/>',
+  open: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path pathLength="1" d="M6 21V9"/><path pathLength="1" d="M13 6h3a2 2 0 0 1 2 2v7"/>',
+  repos: '<path d="M4 6l8-4 8 4-8 4zM4 12l8 4 8-4M4 18l8 4 8-4"/>',
+  code: '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+  chevron: '<path d="M6 9l6 6 6-6"/>',
+};
+interface Props { name: keyof typeof icons }
+const { name } = Astro.props;
+---
+<svg class={`icon ${name}`} viewBox="0 0 24 24" aria-hidden="true" set:html={icons[name]} />

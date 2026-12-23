@@ -9,7 +9,7 @@ const list = Astro.props.names.map((name) => {
   return { ...repo, description: projects[name] || repo.description };
 });
 ---
-<ul class="rows">
+<ul class="rows glide">
   {list.map(({ name, description, url, homepage, language }) => (
     <li class="row">
       <div>

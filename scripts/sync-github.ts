@@ -1,5 +1,5 @@
-/** Writes src/data/github.json: pull requests to other people's projects, and my own repositories. */
-import { writeFile } from 'node:fs/promises';
+/** Writes src/data/github.json, with pull requests to other people's projects and my own repositories, and public/avatars. */
+import { mkdir, writeFile } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
 import { github } from '../src/site.ts';
 
@@ -24,7 +24,7 @@ const query = `
   }
   fragment pr on PullRequest {
     title url createdAt mergedAt additions deletions
-    repository { nameWithOwner }
+    repository { nameWithOwner owner { login avatarUrl(size: 64) } }
   }`;
 
 const response = await fetch('https://api.github.com/graphql', {
@@ -52,6 +52,17 @@ const pulls = (['merged', 'open'] as const)
   )
   .sort((a, b) => b.date.localeCompare(a.date));
 if (!pulls.length) throw new Error('GitHub returned no pull requests. Keeping the last snapshot.');
+
+const avatars = new URL('../public/avatars/', import.meta.url);
+await mkdir(avatars, { recursive: true });
+const owners = new Map<string, string>([...data.merged.nodes, ...data.open.nodes].map(({ repository: { owner } }: any) => [owner.login, owner.avatarUrl]));
+await Promise.all(
+  [...owners].map(async ([login, url]) => {
+    const image = await fetch(url);
+    if (!image.ok) throw new Error(`No avatar for ${login}: ${image.status}`);
+    await writeFile(new URL(`${login}.png`, avatars), Buffer.from(await image.arrayBuffer()));
+  }),
+);
 
 const repos = data.user.repositories.nodes.map((repo: any) => ({
   name: repo.name,

@@ -22,6 +22,15 @@ document.querySelector<HTMLButtonElement>('.theme')!.addEventListener('click', (
   });
 });
 
+/** Shows the time in New Delhi, for anyone deciding whether to message now. */
+const clock = document.querySelector('[data-clock]');
+if (clock) {
+  const format = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+  const tick = () => (clock.textContent = `, ${format.format(new Date()).toLowerCase()}`);
+  tick();
+  setInterval(tick, 10_000);
+}
+
 /** Any `<button data-copy="text">` copies its text and says so, in its .label if it has one. */
 document.addEventListener('click', async ({ target }) => {
   const button = (target as Element).closest<HTMLButtonElement>('[data-copy]');

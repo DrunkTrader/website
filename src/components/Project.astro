@@ -1,0 +1,13 @@
+---
+/** Media in an inset frame with a caption below. `wide` cards take the full column and hold a demo. */
+interface Props { title: string; href: string; stack: string; wide?: boolean }
+const { title, href, stack, wide } = Astro.props;
+---
+<article class:list={['card', { wide }]}>
+  <div class="media"><slot name="media" /></div>
+  <div class="caption">
+    <h3><a href={href}>{title}</a></h3>
+    <span class="meta">{stack}</span>
+    <slot />
+  </div>
+</article>
