@@ -20,7 +20,7 @@ Geist for everything. Geist Mono only for small facts: section labels, dates, st
 - The column is 42.5rem. Section labels are small mono text with a count.
 - Cards have 1.125rem corners and hold an inset frame with a caption below. A `wide` card holds something the visitor can use.
 - Lists use `.row`. They bleed 0.75rem past the column so their text lines up with it.
-- The dock holds social links, copy email, and AI agents.
+- The dock holds social links and copy email.
 
 ## Motion
 

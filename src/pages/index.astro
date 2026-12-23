@@ -12,7 +12,7 @@ import Icon from '../components/Icon.astro';
 import portraitFile from '../assets/portrait.jpg';
 import polycrab from '../assets/polycrab.png';
 import lazyClipper from '../assets/lazy-clipper.png';
-import oxide from '../assets/oxide.webp';
+import pudding from '../assets/pudding.png';
 import riggedAudio from '../assets/rigged-audio.png';
 import { count, pulls, repos } from '../pulls';
 import { agents, experience, projects, site } from '../site';
@@ -45,13 +45,14 @@ const facts = [
     </div>
     <div class="intro">
       <p>
-        I turn minor inconveniences into GitHub repos. I write <b>C++, Rust and Python</b>, mostly backend systems and tools that sit close to the
-        machine. <a href={repo('FixEngine')}>FlooFIX</a> parses the protocol stock exchanges speak,
-        {' '}<a href={repo('discord-vault')}>DiscordVault</a> hides encrypted files in PNGs, and <a href={repo('oxide')}>Oxide</a> makes the text in your
-        screenshots searchable.
+        I turn minor inconveniences into GitHub repos. I write <b>Python, TypeScript, C++ and Rust</b>, mostly AI tools, backend systems and desktop
+        apps. <a href={repo('rigged_audio')}>Rigged Audio</a> splits songs into stems, <a href={repo('pudding')}>Pudding</a> types what you say,
+        {' '}<a href={repo('FixEngine')}>FlooFIX</a> parses the protocol stock exchanges speak, and <a href={repo('discord-vault')}>DiscordVault</a> hides
+        encrypted files in PNGs.
       </p>
       <p>
-        I also fix bugs in <a href="#open-source">other people's projects</a>, including OpenLoco, ros2_control and pkg.bot, and I build with
+        I maintain <a href="https://github.com/ShogunLabs/augur">Augur</a>, an IPO data pipeline at ShogunLabs, and fix bugs in
+        {' '}<a href="#open-source">other people's projects</a>, including ros2_control, OpenLoco and pkg.bot. I also build with
         {' '}<a href="#ai-agents">AI agents</a>.
       </p>
     </div>
@@ -75,25 +76,28 @@ const facts = [
           The demo runs the same checks in your browser. Still in development, and not a complete session engine.
         </p>
       </Project>
-      <Project title="PolyCrab" href={repo('polycrab')} stack="Rust">
-        <Image slot="media" src={polycrab} alt="PolyCrab terminal dashboard with session metrics, open positions and risk limits" {...shot} />
-        <p>Copies trades on Polymarket from the terminal. Simulated unless you switch live mode on, with exposure caps and a circuit breaker.</p>
+      <Project title="Rigged Audio" href={repo('rigged_audio')} stack="TypeScript">
+        <Image slot="media" src={riggedAudio} alt="Rigged Audio mixer with separate vocals, drums and bass tracks" {...shot} />
+        <p>Splits a song into six stems on your own machine, then lets you mix and export them. No account and no API key.</p>
       </Project>
-      <Project title="Oxide" href={repo('oxide')} stack="Rust">
-        <Image slot="media" src={oxide} alt="Oxide logo, a violet crystal holding a page of notes" style="object-position: center" {...shot} />
-        <p>Notes and screenshots in one native app, all searchable. Skips the capture when your password manager is in focus.</p>
+      <Project title="Pudding" href={repo('pudding')} stack="JavaScript">
+        <Image slot="media" src={pudding} alt="Pudding listening, with a choice of Clean, Email, Chat, Prompt and Raw styles" {...shot} />
+        <p>
+          Hold a key and speak, and clean text lands at your cursor in any Windows app.
+          {' '}<a href="https://youtu.be/61L6eC8ToW0">Watch the film</a>.
+        </p>
       </Project>
       <Project title="DiscordVault" href={repo('discord-vault')} stack="Python" wide>
         <VaultDemo slot="media" />
         <p>Stores encrypted files on Discord, disguised as PNGs. Each dot is one real AES-256-GCM byte. Every keystroke changes all of them.</p>
       </Project>
+      <Project title="PolyCrab" href={repo('polycrab')} stack="Rust">
+        <Image slot="media" src={polycrab} alt="PolyCrab terminal dashboard with session metrics, open positions and risk limits" {...shot} />
+        <p>Copies trades on Polymarket from the terminal. Simulated unless you switch live mode on, with exposure caps and a circuit breaker.</p>
+      </Project>
       <Project title="LazyClipper" href={repo('lazy_clipper')} stack="Python">
         <Image slot="media" src={lazyClipper} alt="LazyClipper workspace with a video URL field and a processed project" {...shot} />
         <p>Paste a long YouTube video and get the moments worth keeping, ranked by an LLM and rendered as captioned vertical clips.</p>
-      </Project>
-      <Project title="Rigged Audio" href={repo('rigged_audio')} stack="TypeScript">
-        <Image slot="media" src={riggedAudio} alt="Rigged Audio mixer with separate vocals, drums and bass tracks" {...shot} />
-        <p>Splits a song into six stems on your own machine, then lets you mix and export them. No account and no API key.</p>
       </Project>
     </div>
   </Section>
@@ -104,8 +108,8 @@ const facts = [
 
   <Section id="ai-agents" label="ai agents" count={agents.length}>
     <p class="note">
-      I build with coding agents, and most of my larger repos include the instructions I give them. Here is
-      {' '}<a href={repo('oxide/blob/HEAD/CLAUDE.md')}>the file from Oxide</a>. I also build tools for agents.
+      I build with coding agents. PolyCrab and Rigged Audio, both launched on Product Hunt, were built entirely with them. You can read
+      {' '}<a href={repo('rigged_audio/blob/HEAD/CLAUDE.md')}>the instructions they followed for Rigged Audio</a>. I also build tools for agents.
     </p>
     <RepoList names={agents} />
   </Section>

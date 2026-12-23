@@ -150,6 +150,7 @@ section > .note { margin-bottom: 0.75rem; }
 .caption h3 a:hover { text-decoration: underline; }
 .caption .meta { text-align: right; }
 .caption p { grid-column: 1 / -1; color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
+.caption p a { color: var(--fg); }
 .wide .media { padding: 1rem; background: var(--bg); }
 .wide label { display: block; margin-bottom: 0.5rem; font-size: 0.9375rem; font-weight: 500; }
 .wide :is(textarea, input) { display: block; width: 100%; padding: 0.625rem 0.75rem; border: 1px solid var(--line); border-radius: 0.625rem; background: var(--surface); resize: none; transition: border-color 0.2s; }
@@ -285,7 +286,6 @@ footer p { color: var(--muted); }
 .dock svg { width: 1.0625rem; fill: currentColor; transition: scale 0.3s var(--out); }
 .dock .mail { width: 1.1875rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linejoin: round; }
 .dock > *:active svg { scale: 0.85; }
-.dock .agents { padding-inline: 0.9375rem; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
 .dock .label {
   position: absolute; bottom: calc(100% + 0.75rem); padding: 0.1875rem 0.625rem; border-radius: 999px; background: var(--fg); color: var(--bg);
   font-size: 0.8125rem; font-weight: 500; white-space: nowrap; pointer-events: none; opacity: 0; translate: 0 0.25rem; transition: opacity 0.15s, translate 0.3s var(--out);

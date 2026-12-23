@@ -2,7 +2,7 @@
 export const site = {
   url: 'https://drunktrader.dev',
   name: 'Neeraj Kumar',
-  description: 'Software engineer in New Delhi. C++, Rust and Python, backend systems and open source.',
+  description: 'Software engineer in New Delhi. Python, TypeScript, C++ and Rust. AI tools, backend systems and open source.',
   email: 'reachoutneerajkumar@gmail.com',
   resume: '/files/resume.pdf',
   twitter: '@whyyneeeraj',
@@ -27,14 +27,14 @@ export const projects: Record<string, string> = {
   FixEngine: '',
   'discord-vault': '',
   polycrab: '',
-  oxide: '',
+  pudding: 'Hold a key, speak, and clean text lands at your cursor in any Windows app.',
+  rigged_audio: '',
   lazy_clipper: '',
   courage: '',
-  rigged_audio: '',
   'fast-ignore-rs': 'The fast-ignore npm package, rewritten in Rust with NAPI-RS.',
   'google-style-skills': "Four Agent Skills that teach coding agents Google's style guides for C++, Rust, Python and TypeScript.",
   opentoonz_mcp: 'An MCP server that lets an agent inspect and render OpenToonz animation scenes, without giving it a shell.',
-  'memory-chat-agent': 'A web search agent that cites its sources and remembers what you asked and when.',
+  'memory-chat-agent': 'A web search agent that cites its sources and remembers what you asked and when. It passes all 11 of its end-to-end evals.',
   clipIt: '',
   redisCLI: 'A Redis client in C++17 with a REPL, one-shot commands and Pub/Sub.',
   zyn: '',
@@ -51,16 +51,25 @@ export const agents = ['google-style-skills', 'opentoonz_mcp', 'memory-chat-agen
 
 export const experience = [
   {
+    name: 'ShogunLabs',
+    role: 'Maintainer of Augur',
+    dates: 'Sep 2026 to now',
+    points: [
+      'Augur collects Indian IPO data into PostgreSQL and serves it through a FastAPI API and a React market board.',
+      'Made the pipeline more reliable with retries, asynchronous data loading, health checks and PostgreSQL exports.',
+    ],
+  },
+  {
     name: 'Open source',
     role: 'Contributor',
     dates: '2025 to now',
     points: [
-      "Fix bugs in other people's C++, Rust and TypeScript projects, such as wrong image IDs in OpenLoco and namespace handling in ros2_control.",
+      "Fix bugs in other people's C++, Rust and TypeScript projects, such as namespace handling in ros2_control and wrong image IDs in OpenLoco.",
       'Repaired search tests and the Repology download in pkg.bot, and table recovery after a failed commit in blobasaur.',
     ],
   },
   {
-    name: 'Outlier',
+    name: 'Outlier AI',
     role: 'AI code reviewer and data annotator, remote',
     dates: 'Mar to Apr 2026',
     points: [
@@ -71,7 +80,7 @@ export const experience = [
   },
   {
     name: 'Guru Gobind Singh Indraprastha University',
-    role: "Bachelor's degree, Automation and Robotics",
+    role: 'Bachelor of Technology, Automation and Robotics',
     dates: '2022 to 2026',
     points: ['Solved over 300 LeetCode problems in C++, with a top rating of 1614.', 'Took third place with the college volleyball team.'],
   },

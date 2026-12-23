@@ -17,7 +17,7 @@ Personal site of Neeraj Kumar (DrunkTrader), a software engineer in New Delhi wh
 
 ## Positioning
 
-He builds small, complete tools close to the metal (protocol parsers, encrypted storage, desktop apps), and he fixes bugs in other people's open source projects. Both can be checked by following a link.
+He builds small, complete tools (AI apps, protocol parsers, encrypted storage, desktop apps), maintains Augur at ShogunLabs, and fixes bugs in other people's open source projects. Both can be checked by following a link.
 
 ## Capabilities and Constraints
 
