@@ -22,15 +22,16 @@ document.querySelector<HTMLButtonElement>('.theme')!.addEventListener('click', (
   });
 });
 
-/** Any `<button data-copy="text">` copies its text and says so. */
+/** Any `<button data-copy="text">` copies its text and says so, in its .label if it has one. */
 document.addEventListener('click', async ({ target }) => {
   const button = (target as Element).closest<HTMLButtonElement>('[data-copy]');
   if (!button || button.dataset.label) return;
   await navigator.clipboard.writeText(button.dataset.copy!);
-  button.dataset.label = button.textContent!;
-  button.textContent = 'Copied';
+  const label = button.querySelector('.label') ?? button;
+  button.dataset.label = label.textContent!;
+  label.textContent = 'Copied';
   setTimeout(() => {
-    button.textContent = button.dataset.label!;
+    label.textContent = button.dataset.label!;
     delete button.dataset.label;
   }, 1600);
 });

@@ -5,13 +5,14 @@ import Panel from '../components/Panel.astro';
 import FixDemo from '../components/FixDemo.astro';
 import VaultDemo from '../components/VaultDemo.astro';
 import Pulls from '../components/Pulls.astro';
+import RepoList from '../components/RepoList.astro';
 import PostList from '../components/PostList.astro';
 import Marker from '../components/Marker.astro';
 import portraitFile from '../assets/portrait.jpg';
 import polycrab from '../assets/polycrab.png';
 import lazyClipper from '../assets/lazy-clipper.png';
 import oxide from '../assets/oxide.webp';
-import { experience, site } from '../site';
+import { agents, experience, site } from '../site';
 
 const portrait = await getImage({ src: portraitFile, width: 480, format: 'webp' });
 const repo = (name: string) => `${site.socials.GitHub}/${name}`;
@@ -72,6 +73,15 @@ const shot = { widths: [480, 800, 1200], sizes: '(min-width: 800px) 600px, 95vw'
     <h2>Open source</h2>
     <p class="note">Pull requests to projects I do not own. <Marker state="merged" /> Inked ones are merged. <Marker state="open" /> Pencilled ones are waiting for review.</p>
     <Pulls />
+  </section>
+
+  <section id="ai-agents">
+    <h2>AI agents</h2>
+    <p class="note">
+      I build with coding agents, and most of my larger repos include the instructions I give them. Here is
+      {' '}<a href={repo('oxide/blob/HEAD/CLAUDE.md')}>the file from Oxide</a>. I also build tools for agents.
+    </p>
+    <RepoList names={agents} />
   </section>
 
   <section id="posts">

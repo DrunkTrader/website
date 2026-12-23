@@ -23,6 +23,7 @@ Do not use blue as decoration. `--pencil` is for shapes. Text uses `--pencil-tex
 ## Layout
 
 - Work is a manga page. Panels have square 2px ink borders, narrow gutters side by side and wide gutters between rows.
+- The dock floats at the bottom of every page: social links, copy email, and AI agents. It is square and inked like a panel.
 - Every other list uses `.row`: title and text on the left, date on the right.
 - Dots carry data: portrait darkness, one encrypted byte, one pull request state.
 

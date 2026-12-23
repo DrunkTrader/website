@@ -1,0 +1,23 @@
+---
+import github from '../data/github.json';
+import { projects } from '../site';
+
+interface Props { names: string[] }
+const list = Astro.props.names.map((name) => {
+  const repo = github.repos.find((repo) => repo.name === name);
+  if (!repo) throw new Error(`src/site.ts lists "${name}", but src/data/github.json has no such repository. Run npm run sync.`);
+  return { ...repo, description: projects[name] || repo.description };
+});
+---
+<ul class="rows">
+  {list.map(({ name, description, url, homepage, language }) => (
+    <li class="row">
+      <div>
+        <a class="title" href={url}>{name}</a>
+        <p>{description}</p>
+        {homepage && <p><a href={homepage}>{new URL(homepage).hostname.replace('www.', '')}</a></p>}
+      </div>
+      <span class="meta">{language}</span>
+    </li>
+  ))}
+</ul>

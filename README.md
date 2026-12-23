@@ -21,7 +21,7 @@ Only `title` and `date` are required. `draft: true` hides a post from the live s
 
 ## Change everything else
 
-- `src/site.ts` holds the links, experience, project list, and which GitHub accounts or repositories to leave out of Open source.
+- `src/site.ts` holds the links, experience, project list, the projects shown under AI agents, and which GitHub accounts or repositories to leave out of Open source.
 - `src/pages/index.astro` holds the home page text and the five featured projects.
 
 ## Commands

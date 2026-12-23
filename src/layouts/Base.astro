@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { Font } from 'astro:assets';
+import Dock from '../components/Dock.astro';
 import { site } from '../site';
 
 interface Props { title?: string; description?: string; image?: string; published?: Date }
@@ -74,6 +75,7 @@ const imageUrl = new URL(image, site.url).href;
         <li><a href="/posts/atom.xml">Atom feed</a></li>
       </ul>
     </footer>
+    <Dock />
     <script src="../scripts/base.ts"></script>
   </body>
 </html>

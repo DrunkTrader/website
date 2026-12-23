@@ -8,8 +8,8 @@ export const site = {
   twitter: '@whyyneeeraj',
   socials: {
     GitHub: 'https://github.com/DrunkTrader',
-    LinkedIn: 'https://www.linkedin.com/in/drunktrader/',
     X: 'https://x.com/whyyneeeraj',
+    LinkedIn: 'https://www.linkedin.com/in/drunktrader/',
   },
 };
 
@@ -32,7 +32,9 @@ export const projects: Record<string, string> = {
   courage: '',
   rigged_audio: '',
   'fast-ignore-rs': 'The fast-ignore npm package, rewritten in Rust with NAPI-RS.',
-  'google-style-skills': '',
+  'google-style-skills': "Four Agent Skills that teach coding agents Google's style guides for C++, Rust, Python and TypeScript.",
+  opentoonz_mcp: 'An MCP server that lets an agent inspect and render OpenToonz animation scenes, without giving it a shell.',
+  'memory-chat-agent': 'A web search agent that cites its sources and remembers what you asked and when.',
   clipIt: '',
   redisCLI: 'A Redis client in C++17 with a REPL, one-shot commands and Pub/Sub.',
   zyn: '',
@@ -43,6 +45,9 @@ export const projects: Record<string, string> = {
   'black-scholes-model': 'The Black-Scholes option pricing model in Python.',
   blockchain: '',
 };
+
+/** Projects listed again under AI agents on the home page. */
+export const agents = ['google-style-skills', 'opentoonz_mcp', 'memory-chat-agent'];
 
 export const experience = [
   {
