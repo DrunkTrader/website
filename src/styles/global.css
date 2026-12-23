@@ -296,14 +296,12 @@ footer p { color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .row:hover .icon path { animation: trace 0.6s var(--out); }
   main > .hero > * { animation: arrive 0.8s calc(sibling-index() * 60ms) var(--out) backwards; }
-  .dock { animation: rise 0.7s 0.5s var(--out) backwards; }
   /* On a phone the hero has its own buttons, so the dock waits until they scroll away.
      Longhands on purpose: the minifier folds the timeline into the shorthand, which browsers reject. */
   @supports (animation-timeline: scroll()) {
     @media (max-width: 40rem) {
       body:has(.hero) .dock {
-        animation-duration: auto;
-        animation-delay: 0s;
+        animation-name: rise;
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: scroll();
