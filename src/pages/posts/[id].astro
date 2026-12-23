@@ -1,0 +1,45 @@
+---
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Date from '../../components/Date.astro';
+import { getPosts } from '../../posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, next: posts[i + 1] ?? posts[0] } }));
+}
+
+const { post, next } = Astro.props;
+const { title, date, description, tags, image } = post.data;
+const { Content, headings } = await render(post);
+const minutes = Math.ceil(post.body!.split(/\s+/).length / 220);
+const card = image && (await getImage({ src: image, format: 'png' })).src;
+---
+<Base title={title} description={description} published={date} image={card}>
+  <article class="post">
+    <header>
+      <h1 style={`view-transition-name: post-${post.id}`}>{title}</h1>
+      <p class="note"><Date value={date} long />, {minutes} min read{tags.length > 0 && <>. {tags.join(', ')}</>}</p>
+    </header>
+    {headings.length > 3 && (
+      <nav class="toc" aria-label="In this post">
+        <ol>{headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ol>
+      </nav>
+    )}
+    <div class="prose"><Content /></div>
+    {next && next.id !== post.id && <p class="after">Next: <a href={`/posts/${next.id}/`}>{next.data.title}</a></p>}
+  </article>
+</Base>
+<script>
+  for (const block of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    const frame = document.createElement('div');
+    const button = document.createElement('button');
+    frame.className = 'codeblock';
+    button.type = 'button';
+    button.textContent = 'Copy';
+    button.dataset.copy = block.textContent!;
+    block.replaceWith(frame);
+    frame.append(block, button);
+  }
+</script>

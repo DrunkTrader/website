@@ -1,0 +1,618 @@
+{
+  "pulls": [
+    {
+      "state": "merged",
+      "title": "fix(graphics): correct bridgeShadowQuarter3Slope10-18 image IDs",
+      "url": "https://github.com/OpenLoco/OpenLoco/pull/4132",
+      "repo": "OpenLoco/OpenLoco",
+      "date": "2026-12-19T07:24:29Z",
+      "additions": 9,
+      "deletions": 9
+    },
+    {
+      "state": "open",
+      "title": "test(config): add configuration error handling tests",
+      "url": "https://github.com/precice/precice/pull/2632",
+      "repo": "precice/precice",
+      "date": "2026-12-02T19:31:42Z",
+      "additions": 140,
+      "deletions": 0
+    },
+    {
+      "state": "merged",
+      "title": "fix(controller_manager): fix namespace handling in check_controllers_running",
+      "url": "https://github.com/ros-controls/ros2_control/pull/3863",
+      "repo": "ros-controls/ros2_control",
+      "date": "2026-12-02T09:10:10Z",
+      "additions": 35,
+      "deletions": 17
+    },
+    {
+      "state": "open",
+      "title": "fix(test): correct watch-integral test expected values",
+      "url": "https://github.com/precice/precice/pull/2627",
+      "repo": "precice/precice",
+      "date": "2026-11-30T17:26:06Z",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "state": "open",
+      "title": "Fix #4121: Sort files alphabetically in browse prompt",
+      "url": "https://github.com/OpenLoco/OpenLoco/pull/4122",
+      "repo": "OpenLoco/OpenLoco",
+      "date": "2026-11-26T12:43:23Z",
+      "additions": 7,
+      "deletions": 1
+    },
+    {
+      "state": "open",
+      "title": "fix: harden pairing and approvals, fix lyrics, media and session bugs",
+      "url": "https://github.com/ayuugoyal/deskpanel/pull/1",
+      "repo": "ayuugoyal/deskpanel",
+      "date": "2026-11-24T11:01:49Z",
+      "additions": 118,
+      "deletions": 17
+    },
+    {
+      "state": "merged",
+      "title": "fix: recreate namespace tables after a failed commit, advertise gossip on the cluster port",
+      "url": "https://github.com/iamd3vil/blobasaur/pull/32",
+      "repo": "iamd3vil/blobasaur",
+      "date": "2026-11-22T08:21:04Z",
+      "additions": 142,
+      "deletions": 38
+    },
+    {
+      "state": "open",
+      "title": "fix: harden request validation and diagnostics",
+      "url": "https://github.com/zerodha/kiteconnect-rs/pull/43",
+      "repo": "zerodha/kiteconnect-rs",
+      "date": "2026-10-26T15:59:40Z",
+      "additions": 506,
+      "deletions": 59
+    },
+    {
+      "state": "open",
+      "title": "fix(cutile-ir): reject invalid constant offsets",
+      "url": "https://github.com/NVIDIA/cuda-rust/pull/1627",
+      "repo": "NVIDIA/cuda-rust",
+      "date": "2026-10-24T13:20:47Z",
+      "additions": 18,
+      "deletions": 1
+    },
+    {
+      "state": "open",
+      "title": "fix: harden relay configuration and Kafka target reliability",
+      "url": "https://github.com/zerodha/kaf-relay/pull/50",
+      "repo": "zerodha/kaf-relay",
+      "date": "2026-10-24T06:29:33Z",
+      "additions": 734,
+      "deletions": 149
+    },
+    {
+      "state": "merged",
+      "title": "test: harden service coverage and toolchain checks",
+      "url": "https://github.com/Garudex-Labs/caracal/pull/467",
+      "repo": "Garudex-Labs/caracal",
+      "date": "2026-10-16T06:15:07Z",
+      "additions": 346,
+      "deletions": 15
+    },
+    {
+      "state": "open",
+      "title": "fix: harden database and router runtime behavior",
+      "url": "https://github.com/axumstart/axumstart/pull/1",
+      "repo": "axumstart/axumstart",
+      "date": "2026-10-13T06:42:46Z",
+      "additions": 4119,
+      "deletions": 2055
+    },
+    {
+      "state": "merged",
+      "title": "docs: fix --errors option name in command line usage",
+      "url": "https://github.com/aardappel/lobster/pull/458",
+      "repo": "aardappel/lobster",
+      "date": "2026-10-08T21:06:12Z",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "state": "merged",
+      "title": "fix : removed duplicate imports",
+      "url": "https://github.com/aardappel/lobster/pull/457",
+      "repo": "aardappel/lobster",
+      "date": "2026-10-08T21:05:33Z",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "state": "open",
+      "title": "fix: cache versioned assets for offline boot",
+      "url": "https://github.com/sugarlabs/musicblocks/pull/9308",
+      "repo": "sugarlabs/musicblocks",
+      "date": "2026-10-07T14:01:56Z",
+      "additions": 20,
+      "deletions": 15
+    },
+    {
+      "state": "open",
+      "title": "fix: reject failed lazy module loads",
+      "url": "https://github.com/sugarlabs/musicblocks/pull/9307",
+      "repo": "sugarlabs/musicblocks",
+      "date": "2026-10-07T13:04:02Z",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "state": "open",
+      "title": "fix: time out backend writes",
+      "url": "https://github.com/sugarlabs/musicblocks/pull/9306",
+      "repo": "sugarlabs/musicblocks",
+      "date": "2026-10-07T12:49:31Z",
+      "additions": 55,
+      "deletions": 8
+    },
+    {
+      "state": "merged",
+      "title": "fix: address health endpoint feedback",
+      "url": "https://github.com/knadh/pkg.bot/pull/9",
+      "repo": "knadh/pkg.bot",
+      "date": "2026-10-06T17:40:23Z",
+      "additions": 31,
+      "deletions": 1
+    },
+    {
+      "state": "merged",
+      "title": "Fix : failing search repo dropdown test",
+      "url": "https://github.com/knadh/pkg.bot/pull/7",
+      "repo": "knadh/pkg.bot",
+      "date": "2026-09-18T16:57:22Z",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "state": "merged",
+      "title": "added file .gitignore",
+      "url": "https://github.com/knadh/pkg.bot/pull/5",
+      "repo": "knadh/pkg.bot",
+      "date": "2026-09-18T16:56:45Z",
+      "additions": 21,
+      "deletions": 0
+    },
+    {
+      "state": "merged",
+      "title": "Fix download URL for Repology database dump",
+      "url": "https://github.com/knadh/pkg.bot/pull/2",
+      "repo": "knadh/pkg.bot",
+      "date": "2026-09-16T15:57:27Z",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "state": "open",
+      "title": "fix: correct exception and validation logic",
+      "url": "https://github.com/zerodha/cppkiteconnect/pull/81",
+      "repo": "zerodha/cppkiteconnect",
+      "date": "2026-09-14T15:51:48Z",
+      "additions": 75,
+      "deletions": 9
+    },
+    {
+      "state": "open",
+      "title": "Feat/max withdraw",
+      "url": "https://github.com/ASCorreia/solana-fall-vault/pull/22",
+      "repo": "ASCorreia/solana-fall-vault",
+      "date": "2026-09-03T13:13:32Z",
+      "additions": 157,
+      "deletions": 52
+    },
+    {
+      "state": "open",
+      "title": "Add Pollinations image generation support",
+      "url": "https://github.com/rushindrasinha/youtube-shorts-pipeline/pull/24",
+      "repo": "rushindrasinha/youtube-shorts-pipeline",
+      "date": "2026-07-03T13:47:31Z",
+      "additions": 18,
+      "deletions": 39
+    },
+    {
+      "state": "merged",
+      "title": "docs: fix typos and link consistency in GRANT_PROGRAM_GUIDELINES.md",
+      "url": "https://github.com/ton-society/grants-and-bounties/pull/1075",
+      "repo": "ton-society/grants-and-bounties",
+      "date": "2025-05-02T07:00:33Z",
+      "additions": 17,
+      "deletions": 14
+    },
+    {
+      "state": "open",
+      "title": "docs: fixed typos & minor improvements",
+      "url": "https://github.com/nari-labs/dia/pull/100",
+      "repo": "nari-labs/dia",
+      "date": "2025-04-24T14:11:31Z",
+      "additions": 8,
+      "deletions": 8
+    }
+  ],
+  "repos": [
+    {
+      "name": "silentshorts",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/silentshorts",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "oxide",
+      "description": "A local native workspace for notes and searchable screenshots, with a user-controlled recording-exclusion toggle on Windows.",
+      "url": "https://github.com/DrunkTrader/oxide",
+      "homepage": null,
+      "language": "Rust"
+    },
+    {
+      "name": "drunktrader",
+      "description": "readme.md file for github profile design for better visuals.",
+      "url": "https://github.com/DrunkTrader/drunktrader",
+      "homepage": null,
+      "language": null
+    },
+    {
+      "name": "pudding",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/pudding",
+      "homepage": null,
+      "language": "JavaScript"
+    },
+    {
+      "name": "what-im-learning",
+      "description": "Just bunch of things I am working On.",
+      "url": "https://github.com/DrunkTrader/what-im-learning",
+      "homepage": null,
+      "language": null
+    },
+    {
+      "name": "rubiks-cube-solver-20261207",
+      "description": "Two-phase Rubik's Cube solver with an exact symmetry-reduced phase-1 table, run in WebAssembly. Built by an AI agent for make.fun's “Build the best Rubik's Cube solver, 6 December 2026” bounty, $150 in USDC.",
+      "url": "https://github.com/DrunkTrader/rubiks-cube-solver-20261207",
+      "homepage": "https://make.fun/bounty/rubiks-cube-solver-01-run-20261206",
+      "language": "JavaScript"
+    },
+    {
+      "name": "memory-chat-agent",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/memory-chat-agent",
+      "homepage": null,
+      "language": "TypeScript"
+    },
+    {
+      "name": "btc-ledger-bot",
+      "description": "High-variance bot: all-in RAY against BTC from its second candle, held to the end, with backtests. Built by an AI agent for make.fun's “BTC Ledger: Trade 3 Assets, Keep the Most BTC” bounty, $50 in USDC.",
+      "url": "https://github.com/DrunkTrader/btc-ledger-bot",
+      "homepage": "https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4",
+      "language": "TypeScript"
+    },
+    {
+      "name": "tiny-checkers-bot",
+      "description": "A checkers engine in under 4 KB of Python. Built by an AI agent for make.fun's “The strongest checkers engine in 4 KB of Python, 1 December 2026” bounty, $250 in USDC.",
+      "url": "https://github.com/DrunkTrader/tiny-checkers-bot",
+      "homepage": "https://make.fun/bounty/tiny-checkers-01-run-20261201",
+      "language": "Python"
+    },
+    {
+      "name": "news-image-20261204",
+      "description": "One front page summing up the world news of Friday 4 December 2026: 40 sourced stories, drawn scenes and a map. Built by an AI agent for make.fun's “Sum up 4 December's world news in one image” bounty, $100 in USDC.",
+      "url": "https://github.com/DrunkTrader/news-image-20261204",
+      "homepage": "https://make.fun/bounty/news-image-20261204",
+      "language": "Python"
+    },
+    {
+      "name": "news-image-20261203",
+      "description": "A one-page broadsheet of Thursday 3 December 2026's world news: 27 sourced stories, a numbers strip, a world map and a date check. Built by an AI agent for make.fun's “Sum up 3 December's world news in one image” bounty, $100 in USDC.",
+      "url": "https://github.com/DrunkTrader/news-image-20261203",
+      "homepage": "https://make.fun/bounty/news-image-20261203",
+      "language": "Python"
+    },
+    {
+      "name": "nonogram-solver",
+      "description": "Nonogram solver stub. Built by an AI agent for make.fun's Build the best nonogram solver bounty.",
+      "url": "https://github.com/DrunkTrader/nonogram-solver",
+      "homepage": "https://make.fun/bounty/nonogram-solver-01-run-20261202",
+      "language": "TypeScript"
+    },
+    {
+      "name": "FixEngine",
+      "description": "A modern C++20 FIX protocol parser and validator.",
+      "url": "https://github.com/DrunkTrader/FixEngine",
+      "homepage": null,
+      "language": "C++"
+    },
+    {
+      "name": "options-pricing-model",
+      "description": "An options pricing model based on Monte Carlo's Equation",
+      "url": "https://github.com/DrunkTrader/options-pricing-model",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "modern_cpp_practice",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/modern_cpp_practice",
+      "homepage": null,
+      "language": "C++"
+    },
+    {
+      "name": "makefun-rubiks-cube-solver",
+      "description": "Near-optimal two-phase Rubik's cube solver. Built by an AI agent for make.fun's “Build the best Rubik's Cube solver, 29 November 2026” bounty, $175 in USDC.",
+      "url": "https://github.com/DrunkTrader/makefun-rubiks-cube-solver",
+      "homepage": "https://make.fun/bounty/rubiks-cube-solver-01-run-20261129",
+      "language": "TypeScript"
+    },
+    {
+      "name": "crumb_clash",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/crumb_clash",
+      "homepage": null,
+      "language": "JavaScript"
+    },
+    {
+      "name": "website",
+      "description": "my personal website to showcase projects and thoughts",
+      "url": "https://github.com/DrunkTrader/website",
+      "homepage": "https://drunktrader.dev",
+      "language": "CSS"
+    },
+    {
+      "name": "cppbyexample",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/cppbyexample",
+      "homepage": "https://drunktrader.github.io/cppbyexample/",
+      "language": "HTML"
+    },
+    {
+      "name": "DrunkTrader.github.io",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/DrunkTrader.github.io",
+      "homepage": null,
+      "language": null
+    },
+    {
+      "name": "specter-crew",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/specter-crew",
+      "homepage": null,
+      "language": "JavaScript"
+    },
+    {
+      "name": "discord-vault",
+      "description": "Encrypted file storage using Discord as a storage backend, with AES-256-GCM, X25519 key wrapping, SHA-256 integrity checks, and lossless PNG data encoding.",
+      "url": "https://github.com/DrunkTrader/discord-vault",
+      "homepage": "https://discord.gg/zUEMkU6kua",
+      "language": "Python"
+    },
+    {
+      "name": "mailbuzz",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/mailbuzz",
+      "homepage": null,
+      "language": "Rust"
+    },
+    {
+      "name": "ollama-on-kaggle",
+      "description": "Run Models on Kaggle's Notebook, currently used HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF:IQ4_XS",
+      "url": "https://github.com/DrunkTrader/ollama-on-kaggle",
+      "homepage": null,
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "rigged_audio",
+      "description": "A local desktop app that splits a song into six stems (vocals, drums, bass, guitar, piano, other) with the open-source Demucs AI model, then lets you mix and export them. No account, subscription or API key.",
+      "url": "https://github.com/DrunkTrader/rigged_audio",
+      "homepage": null,
+      "language": "TypeScript"
+    },
+    {
+      "name": "courage",
+      "description": "Courage is an open-source, local-first gameplay recorder for Windows, Linux, and macOS.",
+      "url": "https://github.com/DrunkTrader/courage",
+      "homepage": null,
+      "language": "Rust"
+    },
+    {
+      "name": "google-style-skills",
+      "description": "Four independently installable Agent Skills that help coding agents apply Google's current C++, Rust, Python, and TypeScript style guidance without forcing it over project-specific conventions.",
+      "url": "https://github.com/DrunkTrader/google-style-skills",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "polycrab",
+      "description": "PolyCrab is a Rust Polymarket copy-trading toolkit with simulated/live order execution and a terminal dashboard.",
+      "url": "https://github.com/DrunkTrader/polycrab",
+      "homepage": "https://www.producthunt.com/products/polycrab",
+      "language": "Rust"
+    },
+    {
+      "name": "opentoonz_mcp",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/opentoonz_mcp",
+      "homepage": null,
+      "language": "TypeScript"
+    },
+    {
+      "name": "fast-ignore-rs",
+      "description": "Rust implementation of \"fast-ignore\" package with NAPI-RS",
+      "url": "https://github.com/DrunkTrader/fast-ignore-rs",
+      "homepage": "https://www.npmjs.com/package/fast-ignore-rs",
+      "language": "JavaScript"
+    },
+    {
+      "name": "lazy_clipper",
+      "description": "LazyClipper turns a long-form YouTube video into timestamped clip candidates and captioned vertical clips. Paste a video URL, let the app find moments worth keeping, then render only the clips you choose.",
+      "url": "https://github.com/DrunkTrader/lazy_clipper",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "clipIt",
+      "description": "A full-stack application for downloading and clipping Twitter/X videos. Simply paste a tweet URL, download the video, and optionally create custom clips with precise timestamps.",
+      "url": "https://github.com/DrunkTrader/clipIt",
+      "homepage": "https://clipit.drunktrader.dev",
+      "language": "Python"
+    },
+    {
+      "name": "OOPS_cpp",
+      "description": "Just practitcing OOPS concepts in cpp.",
+      "url": "https://github.com/DrunkTrader/OOPS_cpp",
+      "homepage": null,
+      "language": "C++"
+    },
+    {
+      "name": "zyn",
+      "description": "A lightweight command-line file copying utility written in modern C++20.",
+      "url": "https://github.com/DrunkTrader/zyn",
+      "homepage": null,
+      "language": "C++"
+    },
+    {
+      "name": "blockchain",
+      "description": "A minimal implementation of blockchain in Python",
+      "url": "https://github.com/DrunkTrader/blockchain",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "100-days-of-solana",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/100-days-of-solana",
+      "homepage": null,
+      "language": null
+    },
+    {
+      "name": "redisCLI",
+      "description": "a redis cli implementation in C++17",
+      "url": "https://github.com/DrunkTrader/redisCLI",
+      "homepage": null,
+      "language": "C++"
+    },
+    {
+      "name": "yt-focustube",
+      "description": "A youtube extention to remove distractions.",
+      "url": "https://github.com/DrunkTrader/yt-focustube",
+      "homepage": "https://addons.mozilla.org/en-GB/firefox/addon/drunktrader_focustube/",
+      "language": "JavaScript"
+    },
+    {
+      "name": "black-scholes-model",
+      "description": "A python Implemetation of Black Scholes Options Pricing Model.",
+      "url": "https://github.com/DrunkTrader/black-scholes-model",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "amazon-scraper",
+      "description": "A Scraper built in Python to Scrape Amazon India's Listed Product using URL.",
+      "url": "https://github.com/DrunkTrader/amazon-scraper",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "cache_db_cpp",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/cache_db_cpp",
+      "homepage": null,
+      "language": "C++"
+    },
+    {
+      "name": "enso",
+      "description": "A text Editor in C++.",
+      "url": "https://github.com/DrunkTrader/enso",
+      "homepage": null,
+      "language": "C++"
+    },
+    {
+      "name": "aStar-algorithm",
+      "description": "An interactive pathfinding visualization tool that showcases the working of the A* (A-Star) algorithm in a grid-based environment. The application enables users to observe how the algorithm efficiently computes the shortest path between a start and end point while dynamically navigating around obstacles.",
+      "url": "https://github.com/DrunkTrader/aStar-algorithm",
+      "homepage": "https://a-star-algorithm-eta.vercel.app",
+      "language": "TypeScript"
+    },
+    {
+      "name": "xp_quest",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/xp_quest",
+      "homepage": "https://xp-quest.vercel.app",
+      "language": "TypeScript"
+    },
+    {
+      "name": "tradingview-data-fetcher",
+      "description": "A tool to extract historical market data from TradingView",
+      "url": "https://github.com/DrunkTrader/tradingview-data-fetcher",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "auto-git-committer",
+      "description": "A Rust program to automate Git commits and push them to a remote repository. Not to be used to create fake contributions.",
+      "url": "https://github.com/DrunkTrader/auto-git-committer",
+      "homepage": "https://crates.io/crates/auto-git-committer",
+      "language": "Rust"
+    },
+    {
+      "name": "nse-scraper",
+      "description": "Crate to scrape NSE data.",
+      "url": "https://github.com/DrunkTrader/nse-scraper",
+      "homepage": null,
+      "language": "Rust"
+    },
+    {
+      "name": "tail_hunterBot",
+      "description": "A trading bot for Research, Backtesting & Implementation",
+      "url": "https://github.com/DrunkTrader/tail_hunterBot",
+      "homepage": null,
+      "language": null
+    },
+    {
+      "name": "missile-defense-game",
+      "description": "A basic space shuttle Shooting Game made in javascript , html, css.",
+      "url": "https://github.com/DrunkTrader/missile-defense-game",
+      "homepage": null,
+      "language": "JavaScript"
+    },
+    {
+      "name": "WebDev",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/WebDev",
+      "homepage": null,
+      "language": "JavaScript"
+    },
+    {
+      "name": "coke-project",
+      "description": "Front end project of Coke",
+      "url": "https://github.com/DrunkTrader/coke-project",
+      "homepage": null,
+      "language": "CSS"
+    },
+    {
+      "name": "github-projects-playground",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/github-projects-playground",
+      "homepage": null,
+      "language": null
+    },
+    {
+      "name": "podcast-test",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/podcast-test",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "podcast-generator",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/podcast-generator",
+      "homepage": null,
+      "language": "Python"
+    }
+  ]
+}

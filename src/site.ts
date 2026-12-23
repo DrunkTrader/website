@@ -1,0 +1,60 @@
+/** Everything on the site that is not a post. Edit this file to change it. */
+export const site = {
+  url: 'https://drunktrader.dev',
+  name: 'Neeraj Kumar',
+  description: 'Software engineer in New Delhi. C++, Rust and Python, backend systems and open source.',
+  email: 'reachoutneerajkumar@gmail.com',
+  resume: '/files/resume.pdf',
+  twitter: '@whyyneeeraj',
+  socials: {
+    GitHub: 'https://github.com/DrunkTrader',
+    LinkedIn: 'https://www.linkedin.com/in/drunktrader/',
+    X: 'https://x.com/whyyneeeraj',
+  },
+};
+
+/** What `npm run sync` collects from GitHub. */
+export const github = {
+  user: 'DrunkTrader',
+  /** Pull requests to these accounts are never listed. */
+  excludeOwners: ['DrunkTrader', 'ShogunLabs'],
+  /** Single repositories to leave out, as 'owner/name'. */
+  excludeRepos: [] as string[],
+};
+
+/** Repositories on /projects, in order. An empty string uses the description from GitHub. */
+export const projects: Record<string, string> = {
+  FixEngine: '',
+  'discord-vault': '',
+  polycrab: '',
+  oxide: '',
+  lazy_clipper: '',
+  courage: '',
+  rigged_audio: '',
+  'fast-ignore-rs': 'The fast-ignore npm package, rewritten in Rust with NAPI-RS.',
+  'google-style-skills': '',
+  clipIt: '',
+  redisCLI: 'A Redis client in C++17 with a REPL, one-shot commands and Pub/Sub.',
+  zyn: '',
+  'yt-focustube': 'A Firefox extension that removes distractions from YouTube.',
+  'aStar-algorithm': 'Draw walls on a grid and watch A* find the shortest path around them.',
+  'tradingview-data-fetcher': '',
+  'options-pricing-model': 'Option pricing with Monte Carlo simulation.',
+  'black-scholes-model': 'The Black-Scholes option pricing model in Python.',
+  blockchain: '',
+};
+
+export const experience = [
+  {
+    name: 'Outlier',
+    role: 'AI code reviewer and data annotator, remote',
+    dates: 'Mar to Apr 2026',
+    text: 'Reviewed AI-generated code for correctness and edge cases, ranked model outputs, and wrote corrected solutions.',
+  },
+  {
+    name: 'Guru Gobind Singh Indraprastha University',
+    role: "Bachelor's degree, Automation and Robotics",
+    dates: '2022 to 2026',
+    text: 'Solved over 300 LeetCode problems in C++ along the way, with a top rating of 1614. Took third place with the college volleyball team.',
+  },
+];

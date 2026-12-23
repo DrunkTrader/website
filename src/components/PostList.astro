@@ -1,0 +1,16 @@
+---
+import { getPosts } from '../posts';
+import Date from './Date.astro';
+const posts = await getPosts();
+---
+<ul class="rows posts">
+  {posts.map(({ id, data }) => (
+    <li class="row">
+      <div>
+        <a class="title cover" href={`/posts/${id}/`} style={`view-transition-name: post-${id}`}>{data.title}</a>
+        {data.description && <p>{data.description}</p>}
+      </div>
+      <span class="meta">{data.draft ? 'Draft' : <Date value={data.date} />}</span>
+    </li>
+  ))}
+</ul>

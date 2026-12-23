@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import github from '../data/github.json';
+import { projects, site } from '../site';
+
+const list = Object.entries(projects).map(([name, text]) => {
+  const repo = github.repos.find((repo) => repo.name === name);
+  if (!repo) throw new Error(`src/site.ts lists "${name}", but src/data/github.json has no such repository. Run npm run sync.`);
+  return { ...repo, description: text || repo.description };
+});
+---
+<Base title="Projects" description="Tools, desktop apps and experiments by Neeraj Kumar.">
+  <h1>Projects</h1>
+  <p class="note">The rest is on <a href={`${site.socials.GitHub}?tab=repositories`}>GitHub</a>.</p>
+  <ul class="rows">
+    {list.map(({ name, description, url, homepage, language }) => (
+      <li class="row">
+        <div>
+          <a class="title" href={url}>{name}</a>
+          <p>{description}</p>
+          {homepage && <p><a href={homepage}>{new URL(homepage).hostname.replace('www.', '')}</a></p>}
+        </div>
+        <span class="meta">{language}</span>
+      </li>
+    ))}
+  </ul>
+</Base>

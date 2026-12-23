@@ -1,9 +1,11 @@
-name: Deploy Zola Site
+name: Deploy
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  schedule:
+    - cron: '30 2 * * *' # 08:00 in New Delhi, to pick up new and merged pull requests
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,38 +19,29 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install Python
-        uses: actions/setup-python@v4
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.x'
-
-      - name: Install Zola
-        uses: taiki-e/install-action@v2
-        with:
-          tool: zola
-
-      - name: Fetch GitHub Projects
-        run: python scripts/fetch_all_github_projects.py > content/projects/data.toml
-
-      - name: Build
-        run: zola build
-
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # If GitHub does not answer, the build uses the committed src/data/github.json.
+      - run: npm run sync
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4

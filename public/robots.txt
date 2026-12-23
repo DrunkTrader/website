@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drunktrader.dev/sitemap-index.xml

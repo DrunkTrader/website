@@ -1,0 +1,83 @@
+---
+import data from '../data/github.json';
+import { github } from '../site';
+import Marker from './Marker.astro';
+import Date from './Date.astro';
+
+type State = 'merged' | 'open';
+const pulls = data.pulls as (Omit<(typeof data.pulls)[number], 'state'> & { state: State })[];
+const count = (state: State) => pulls.filter((pull) => pull.state === state).length;
+const repos = [...new Set(pulls.map((pull) => pull.repo))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+const filters = [
+  ['all', 'All', pulls.length],
+  ['merged', 'Merged', count('merged')],
+  ['open', 'Open', count('open')],
+] as const;
+
+/** 'fix(ui): correct ids' reads as 'Correct ids'. */
+const clean = (title: string) => {
+  const text = title.replace(/^(fix|feat|docs|test|chore|refactor|perf|build|ci)\s*(\([^)]*\)|#\d+)?\s*:\s*/i, '').trim();
+  return text[0]!.toUpperCase() + text.slice(1);
+};
+---
+<form class="filters">
+  <fieldset>
+    <legend class="sr">Status</legend>
+    {filters.map(([value, label, total]) => (
+      <label><input type="radio" name="state" value={value} checked={value === 'all'} /><span>{label} <small>{total}</small></span></label>
+    ))}
+  </fieldset>
+  <label class="select">
+    <span class="sr">Project</span>
+    <select name="repo">
+      <option value="">Every project</option>
+      {repos.map((repo) => <option>{repo}</option>)}
+    </select>
+  </label>
+</form>
+<ul class="rows pulls" id="pulls">
+  {pulls.map((pull, i) => (
+    <li class="row" data-state={pull.state} data-repo={pull.repo} style={`--name: pull-${i}`}>
+      <Marker state={pull.state} />
+      <div>
+        <a class="title cover" href={pull.url}>{clean(pull.title)}</a>
+        <p>{pull.repo}<span class="sr">, {pull.state}</span></p>
+      </div>
+      <span class="diff"><ins>+{pull.additions}</ins> <del>−{pull.deletions}</del></span>
+      <span class="meta"><Date value={pull.date} /></span>
+    </li>
+  ))}
+</ul>
+<p class="none" hidden>Nothing here yet for that project.</p>
+<div class="after">
+  <button class="button quiet more" type="button" aria-controls="pulls">Show all</button>
+  <a href={`https://github.com/search?q=${encodeURIComponent(`is:pr author:${github.user} ${github.excludeOwners.map((owner) => `-user:${owner}`).join(' ')}`)}&type=pullrequests`}>See them on GitHub</a>
+</div>
+<script>
+  import { transition } from '../scripts/base';
+
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const list = document.querySelector<HTMLUListElement>('.pulls')!;
+  const rows = [...list.querySelectorAll<HTMLLIElement>('li')];
+  const none = document.querySelector<HTMLElement>('.none')!;
+  const more = document.querySelector<HTMLButtonElement>('.more')!;
+  const SHORT = 8;
+  let expanded = false;
+
+  function show() {
+    const { state, repo } = Object.fromEntries(new FormData(form));
+    const matches = rows.filter(({ dataset }) => (state === 'all' || dataset.state === state) && (!repo || dataset.repo === repo));
+    const visible = new Set(expanded ? matches : matches.slice(0, SHORT));
+    for (const row of rows) row.hidden = !visible.has(row);
+    none.hidden = matches.length > 0;
+    more.hidden = matches.length <= SHORT;
+    more.textContent = expanded ? 'Show fewer' : `Show all ${matches.length}`;
+  }
+
+  form.addEventListener('change', () => transition('filtering', show));
+  more.addEventListener('click', () => {
+    expanded = !expanded;
+    transition('filtering', show);
+  });
+  show();
+</script>

@@ -1,0 +1,12 @@
+---
+interface Props { title: string; href: string; stack: string; span: number }
+const { title, href, stack, span } = Astro.props;
+---
+<article class="panel" style={`--span: ${span}`}>
+  <slot name="media" />
+  <div class="caption">
+    <h3><a class="title" href={href}>{title}</a></h3>
+    <span class="meta">{stack}</span>
+    <slot />
+  </div>
+</article>

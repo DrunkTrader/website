@@ -1,0 +1,10 @@
+---
+/** Merged work is inked. Open work is still a pencil sketch. */
+interface Props { state: 'merged' | 'open' }
+const { state } = Astro.props;
+---
+<svg class={`marker ${state}`} viewBox="0 0 20 20" aria-hidden="true">
+  {state === 'merged'
+    ? <circle cx="10" cy="10" r="6" />
+    : <path pathLength="1" d="M15.6 7.2C14.2 4.4 11 3.4 8.3 4.3 5.2 5.4 3.6 8.500 4.5 11.600c.9 3.100 4 4.900 7.100 4.100 3-.8 4.900-3.600 4.500-6.600C15.700 6.300 13 4.100 10 4.300" />}
+</svg>

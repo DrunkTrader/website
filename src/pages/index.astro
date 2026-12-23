@@ -1,0 +1,102 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import FixDemo from '../components/FixDemo.astro';
+import VaultDemo from '../components/VaultDemo.astro';
+import Pulls from '../components/Pulls.astro';
+import PostList from '../components/PostList.astro';
+import Marker from '../components/Marker.astro';
+import portraitFile from '../assets/portrait.jpg';
+import polycrab from '../assets/polycrab.png';
+import lazyClipper from '../assets/lazy-clipper.png';
+import oxide from '../assets/oxide.webp';
+import { experience, site } from '../site';
+
+const portrait = await getImage({ src: portraitFile, width: 480, format: 'webp' });
+const repo = (name: string) => `${site.socials.GitHub}/${name}`;
+const shot = { widths: [480, 800, 1200], sizes: '(min-width: 800px) 600px, 95vw' };
+---
+<Base>
+  <section class="hero">
+    <div class="portrait">
+      <img src={portrait.src} width="480" height="480" alt="Ink drawing of a man with wind-blown hair, his eyes blurred out" />
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="intro">
+      <h1>Neeraj Kumar</h1>
+      <p class="lead">I turn minor inconveniences into GitHub repos.</p>
+      <p>
+        I am a software engineer in New Delhi. I write C++, Rust and Python, mostly backend systems and tools that sit close to the machine.
+        I also fix bugs in other people's projects, including OpenLoco, ros2_control and pkg.bot.
+      </p>
+      <p class="status"><Marker state="open" /> Open to work</p>
+      <div class="actions">
+        <a class="button" href={site.resume}>Read my resume</a>
+        <button class="button quiet" type="button" data-copy={site.email}>Copy my email</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Work</h2>
+    <div class="panels">
+      <Panel title="FlooFIX" href={repo('FixEngine')} stack="C++20" span={12}>
+        <FixDemo slot="media" />
+        <p>
+          A parser and validator for FIX, the protocol stock exchanges speak. A parsed message sits in fixed-size storage, so it needs no heap allocation.
+          The demo runs the same checks in your browser. FlooFIX is still in development and is not a complete session engine.
+        </p>
+      </Panel>
+      <Panel title="DiscordVault" href={repo('discord-vault')} stack="Python" span={5}>
+        <VaultDemo slot="media" />
+        <p>Stores encrypted files on Discord, disguised as PNGs. Each dot above is one real AES-256-GCM byte. Every keystroke changes all of them.</p>
+      </Panel>
+      <Panel title="PolyCrab" href={repo('polycrab')} stack="Rust" span={7}>
+        <Image slot="media" src={polycrab} alt="PolyCrab terminal dashboard with session metrics, open positions and risk limits" {...shot} />
+        <p>Copies trades on Polymarket from the terminal. Orders are simulated unless you switch live mode on, with exposure caps and a circuit breaker.</p>
+      </Panel>
+      <Panel title="LazyClipper" href={repo('lazy_clipper')} stack="Python, FastAPI, PostgreSQL" span={7}>
+        <Image slot="media" src={lazyClipper} alt="LazyClipper workspace with a video URL field and a processed project" {...shot} />
+        <p>Paste a long YouTube video and get the moments worth keeping. Whisper transcribes it, an LLM ranks the moments, and FFmpeg renders captioned vertical clips.</p>
+      </Panel>
+      <Panel title="Oxide" href={repo('oxide')} stack="Rust" span={5}>
+        <Image slot="media" src={oxide} alt="Oxide logo, a violet crystal holding a page of notes" style="object-position: center" {...shot} />
+        <p>Notes and screenshots in one native app, with the text inside every screenshot searchable. It skips the capture when your password manager is open.</p>
+      </Panel>
+    </div>
+    <p class="after"><a href="/projects/">See every project</a></p>
+  </section>
+
+  <section id="open-source">
+    <h2>Open source</h2>
+    <p class="note">Pull requests to projects I do not own. <Marker state="merged" /> Inked ones are merged. <Marker state="open" /> Pencilled ones are waiting for review.</p>
+    <Pulls />
+  </section>
+
+  <section id="posts">
+    <h2>Posts</h2>
+    <PostList />
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="rows">
+      {experience.map(({ name, role, dates, text }) => (
+        <li class="row">
+          <div>
+            <h3 class="title">{name}</h3>
+            <p>{role}</p>
+            <p>{text}</p>
+          </div>
+          <span class="meta">{dates}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="note">
+      Away from the terminal I play volleyball, go on road trips, cook, and play CS2 or Valorant with friends to
+      {' '}<a href="https://open.spotify.com/playlist/37i9dQZF1E8MSNepaoFe5Z">this playlist</a>.
+    </p>
+  </section>
+</Base>
+<script src="../scripts/portrait.ts"></script>

@@ -1,0 +1,41 @@
+<div class="demo vault">
+  <label for="vault-text">Type a secret.</label>
+  <input id="vault-text" value="nobody reads my diary" maxlength="96" autocomplete="off" spellcheck="false" />
+  <canvas role="img" aria-label="The encrypted bytes of your text, one dot per byte"></canvas>
+</div>
+<script>
+  /** Encrypts the text with AES-256-GCM and draws each byte of the result as one dot. */
+  const input = document.querySelector<HTMLInputElement>('#vault-text')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('.vault canvas')!;
+  const pen = canvas.getContext('2d')!;
+  const key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  let sealed = new Uint8Array();
+
+  function draw() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    const ratio = Math.min(devicePixelRatio, 2);
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    pen.scale(ratio, ratio);
+    pen.fillStyle = getComputedStyle(canvas).color;
+    const columns = Math.ceil(Math.sqrt((sealed.length * width) / height));
+    const cell = Math.min(width / columns, height / Math.ceil(sealed.length / columns));
+    sealed.forEach((byte, i) => {
+      pen.beginPath();
+      pen.arc(((i % columns) + 0.5) * cell, (Math.floor(i / columns) + 0.5) * cell, (cell / 2) * Math.sqrt(byte / 255), 0, 7);
+      pen.fill();
+    });
+  }
+
+  async function encrypt() {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const result = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(input.value));
+    sealed = new Uint8Array([...iv, ...new Uint8Array(result)]);
+    draw();
+  }
+
+  input.addEventListener('input', encrypt);
+  new ResizeObserver(draw).observe(canvas);
+  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  encrypt();
+</script>

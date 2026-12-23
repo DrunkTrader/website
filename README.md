@@ -1,21 +1,35 @@
-# website
+# drunktrader.dev
 
-Visit at [drunktrader.dev](https://drunktrader.dev)
+My portfolio and blog. Built with [Astro](https://astro.build), plain CSS and a few small scripts. Hosted on GitHub Pages.
 
+## Write a post
+
+Add one Markdown file to `src/content/posts/`. The file name becomes the URL.
+
+```md
+---
+title: Why my router hates me
+date: 2026-12-24
+description: Optional. Shown in the list and in link previews.
+tags: [Networking]
 ---
 
-## Stack
+Write here.
+```
 
-- Framework: [Zola](https://www.getzola.org/)
-- Theme: Adapted [zola-bearblog](https://codeberg.org/alanpearce/zola-bearblog) with some custom styles.
-- Deployment: GitHub Pages (auto-deploy via GitHub Actions)
-- Custom Domain: drunktrader.dev (via CNAME)
-- Analytics: Umami Analytics
+Only `title` and `date` are required. `draft: true` hides a post from the live site, and `image: ./picture.png` sets its link preview. Push to `main` to publish. The post list, the page and the Atom feed update themselves.
 
+## Change everything else
 
----
+- `src/site.ts` holds the links, experience, project list, and which GitHub accounts or repositories to leave out of Open source.
+- `src/pages/index.astro` holds the home page text and the five featured projects.
+
 ## Commands
-- `zola serve` - Run a local development server
-- `zola build` - Build the static site
-- `zola check` - Check for errors in the site
-- 'python scripts/fetch_all_github_projects.py > content/projects/data.toml; zola build'
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site at `localhost:4321`, with drafts |
+| `npm run sync` | Fetches pull requests and repositories into `src/data/github.json`. Uses `GITHUB_TOKEN`, or your `gh` login |
+| `npm run build` | Checks types and builds into `dist/` |
+
+The deploy workflow runs `sync` and `build` on every push to `main` and every morning.
