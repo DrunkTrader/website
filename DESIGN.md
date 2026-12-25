@@ -6,7 +6,7 @@ One quiet column on near-black, built to be scanned in a minute. References chos
 
 Neutral greys, dark by default, with a light theme on the toggle. Colour only carries meaning, and follows GitHub where GitHub has a convention:
 
-- green: open pull requests, added lines, a valid FIX message, "Open to work", and portrait dots that are out of place
+- green: open pull requests, added lines, a valid FIX message, busier days in the activity graph, "Open to work", and portrait dots that are out of place
 - violet: merged pull requests
 - red: removed lines and a rejected FIX message
 - small icon tiles, in the facts and in chips, may use any of the tints to tell one project from another

@@ -5,6 +5,7 @@ import Section from '../components/Section.astro';
 import Project from '../components/Project.astro';
 import FixDemo from '../components/FixDemo.astro';
 import VaultDemo from '../components/VaultDemo.astro';
+import Activity from '../components/Activity.astro';
 import Pulls from '../components/Pulls.astro';
 import RepoList from '../components/RepoList.astro';
 import PostList from '../components/PostList.astro';
@@ -107,6 +108,10 @@ const facts = [
         <p>Paste a long YouTube video and get the moments worth keeping, ranked by an LLM and rendered as captioned vertical clips.</p>
       </Project>
     </div>
+  </Section>
+
+  <Section id="activity" label="activity" href={site.socials.GitHub} link="GitHub profile">
+    <Activity />
   </Section>
 
   <Section id="open-source" label="open source" count={pulls.length}>

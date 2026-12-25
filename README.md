@@ -29,7 +29,7 @@ Only `title` and `date` are required. `draft: true` hides a post from the live s
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the site at `localhost:4321`, with drafts |
-| `npm run sync` | Fetches pull requests, repositories and project logos. Uses `GITHUB_TOKEN`, or your `gh` login |
+| `npm run sync` | Fetches pull requests, the activity graph, repositories and project logos. Uses `GITHUB_TOKEN`, or your `gh` login |
 | `npm run build` | Checks types and builds into `dist/` |
 
-The deploy workflow runs `sync` and `build` on every push to `main` and every morning.
+The deploy workflow runs `sync` and `build` on every push to `main` and about every half hour. GitHub often starts scheduled runs late, and turns them off after 60 days without activity in this repository. A push, or Run workflow on the Actions page, updates the site at once.

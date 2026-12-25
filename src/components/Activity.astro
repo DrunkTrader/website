@@ -1,0 +1,41 @@
+---
+import { total, weeks } from '../data/activity.json';
+
+const STEP = 12;
+const GUTTER = 26;
+const TOP = 16;
+const format = (date: string, options: Intl.DateTimeFormatOptions) => new Date(date).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
+const summary = `${total.toLocaleString('en-US')} contributions in the last year, my own projects included`;
+
+/** Names a month above its first week, unless the next name would run into it. */
+const months = weeks
+  .map((week, column) => ({ column, name: format(week[0]!.date, { month: 'short' }) }))
+  .filter(({ name }, i, all) => name !== all[i - 1]?.name)
+  .filter(({ column }, i, all) => (all[i + 1]?.column ?? weeks.length) - column > 2);
+---
+<div class="activity">
+  <div class="weeks">
+    <svg viewBox={`0 0 ${GUTTER + weeks.length * STEP} ${TOP + 7 * STEP}`} role="img" aria-label={summary}>
+      {months.map(({ column, name }) => <text x={GUTTER + column * STEP} y="9">{name}</text>)}
+      {['Mon', 'Wed', 'Fri'].map((name, i) => <text x="0" y={TOP + (2 * i + 1) * STEP + 9}>{name}</text>)}
+      {weeks.map((week, column) => week.map(({ date, count, level }) => (
+        <rect
+          class={`l${level}`} x={GUTTER + column * STEP + 1} y={TOP + new Date(date).getUTCDay() * STEP + 1} width="10" height="10" rx="2.5"
+          data-day={`${count || 'No'} contribution${count === 1 ? '' : 's'} on ${format(date, { month: 'long', day: 'numeric' })}`}
+        />
+      )))}
+    </svg>
+  </div>
+  <div class="key">
+    <p>{summary}</p>
+    <span>Less{[0, 1, 2, 3, 4].map((level) => <i class={`l${level}`} />)}More</span>
+  </div>
+</div>
+<script>
+  /** The caption tells what happened on the day being pointed at. */
+  const weeks = document.querySelector('.weeks')!;
+  const caption = document.querySelector('.key p')!;
+  const summary = caption.textContent;
+  weeks.addEventListener('pointerover', ({ target }) => (caption.textContent = (target as SVGElement).dataset.day ?? summary));
+  weeks.addEventListener('pointerleave', () => (caption.textContent = summary));
+</script>

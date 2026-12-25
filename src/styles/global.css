@@ -208,6 +208,27 @@ section > .note { margin-bottom: 0.75rem; }
 .jobs ::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.35s var(--out), opacity 0.25s, content-visibility 0.35s allow-discrete; }
 .jobs [open]::details-content { height: auto; opacity: 1; }
 
+/* Activity. It reads right to left so that a narrow screen starts at the newest week. */
+.activity { padding: 1rem; border-radius: 1.125rem; background: var(--surface); }
+.weeks { overflow-x: auto; direction: rtl; scrollbar-width: none; }
+.weeks svg { width: 100%; min-width: 40rem; direction: ltr; }
+.weeks text { fill: var(--muted); font: 10px var(--mono); }
+.weeks rect { transform-box: fill-box; transform-origin: center; transition: scale 0.25s var(--out); }
+.weeks rect:hover { scale: 1.2; }
+.l0 { --day: var(--raised); }
+.l1 { --day: color-mix(in oklab, var(--green) 35%, var(--surface)); }
+.l2 { --day: color-mix(in oklab, var(--green) 58%, var(--surface)); }
+.l3 { --day: color-mix(in oklab, var(--green) 80%, var(--surface)); }
+.l4 { --day: var(--green); }
+[data-theme='dark'] .l4 { --day: color-mix(in oklab, var(--green) 72%, white); }
+[data-theme='light'] .l4 { --day: color-mix(in oklab, var(--green) 78%, black); }
+.weeks rect { fill: var(--day); }
+.key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.75rem; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.key span { display: flex; align-items: center; gap: 0.1875rem; }
+.key i { width: 0.625rem; height: 0.625rem; border-radius: 2px; background: var(--day); }
+.key i:first-of-type { margin-left: 0.25rem; }
+.key i:last-of-type { margin-right: 0.25rem; }
+
 /* Pull requests */
 .shipped { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.875rem; margin-bottom: 1rem; color: var(--muted); font-size: 0.875rem; }
 .shipped b { color: var(--fg); font-weight: 500; }
@@ -316,6 +337,13 @@ footer p { color: var(--muted); }
   /* On a phone the hero has its own buttons, so the dock waits until they scroll away.
      Longhands on purpose: the minifier folds the timeline into the shorthand, which browsers reject. */
   @supports (animation-timeline: scroll()) {
+    .weeks {
+      animation-name: unroll;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
     @media (max-width: 40rem) {
       body:has(.hero) .dock {
         animation-name: rise;
@@ -329,6 +357,7 @@ footer p { color: var(--muted); }
 }
 @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes arrive { from { opacity: 0; filter: blur(6px); translate: 0 0.5rem; } }
+@keyframes unroll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes rise { from { translate: -50% 6rem; } }
 
 /* Between pages the title of a post travels from the list to the page. */
@@ -351,6 +380,7 @@ footer p { color: var(--muted); }
   .hero { display: flex; flex-direction: column; }
   .hero .actions { order: 1; margin-top: 1.25rem; }
   .facts { order: 2; }
+  .key p { min-height: 2lh; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .vault { grid-template: none; row-gap: 0; }

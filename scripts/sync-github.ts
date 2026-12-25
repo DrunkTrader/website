@@ -1,4 +1,7 @@
-/** Writes src/data/github.json, with pull requests to other people's projects and my own repositories, and public/avatars. */
+/**
+ * Writes src/data/github.json, with pull requests to other people's projects and my own repositories,
+ * src/data/activity.json, with GitHub's contribution calendar, and public/avatars.
+ */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
 import { github } from '../src/site.ts';
@@ -17,6 +20,9 @@ const query = `
     merged: search(query: $merged, type: ISSUE, first: 100) { nodes { ...pr } }
     open: search(query: $open, type: ISSUE, first: 100) { nodes { ...pr } }
     user(login: $user) {
+      contributionsCollection {
+        contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }
+      }
       repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, orderBy: { field: PUSHED_AT, direction: DESC }) {
         nodes { name description url homepageUrl primaryLanguage { name } }
       }
@@ -72,5 +78,15 @@ const repos = data.user.repositories.nodes.map((repo: any) => ({
   language: repo.primaryLanguage?.name ?? null,
 }));
 
+const levels = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE'];
+const calendar = data.user.contributionsCollection.contributionCalendar;
+const activity = {
+  total: calendar.totalContributions,
+  weeks: calendar.weeks.map(({ contributionDays }: any) =>
+    contributionDays.map((day: any) => ({ date: day.date, count: day.contributionCount, level: levels.indexOf(day.contributionLevel) })),
+  ),
+};
+
+await writeFile(new URL('../src/data/activity.json', import.meta.url), JSON.stringify(activity) + '\n');
 await writeFile(new URL('../src/data/github.json', import.meta.url), JSON.stringify({ pulls, repos }, null, 2) + '\n');
-console.log(`${pulls.length} pull requests, ${repos.length} repositories`);
+console.log(`${pulls.length} pull requests, ${repos.length} repositories, ${activity.total} contributions`);

@@ -1,6 +1,87 @@
 {
   "pulls": [
     {
+      "state": "open",
+      "title": "fix(tui): finish confirmed changes before the TUI exits",
+      "url": "https://github.com/zerodha/kite-cli/pull/165",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:47:59Z",
+      "additions": 527,
+      "deletions": 51
+    },
+    {
+      "state": "open",
+      "title": "refactor(cli): look up instruments in one place",
+      "url": "https://github.com/zerodha/kite-cli/pull/161",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:20:18Z",
+      "additions": 20,
+      "deletions": 51
+    },
+    {
+      "state": "open",
+      "title": "fix(tui): say when tui.json cannot be used",
+      "url": "https://github.com/zerodha/kite-cli/pull/160",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:20:12Z",
+      "additions": 74,
+      "deletions": 13
+    },
+    {
+      "state": "open",
+      "title": "fix(auth): keep the spaces at the ends of a password",
+      "url": "https://github.com/zerodha/kite-cli/pull/159",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:20:07Z",
+      "additions": 17,
+      "deletions": 6
+    },
+    {
+      "state": "open",
+      "title": "fix(tui): stop asking for a password when KITE_ACCESS_TOKEN expires",
+      "url": "https://github.com/zerodha/kite-cli/pull/158",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:20:01Z",
+      "additions": 80,
+      "deletions": 10
+    },
+    {
+      "state": "open",
+      "title": "fix(tui): keep a failed order's message on screen",
+      "url": "https://github.com/zerodha/kite-cli/pull/157",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:19:54Z",
+      "additions": 129,
+      "deletions": 22
+    },
+    {
+      "state": "open",
+      "title": "fix(tui): say when a regular order is sent as AMO",
+      "url": "https://github.com/zerodha/kite-cli/pull/156",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:19:47Z",
+      "additions": 75,
+      "deletions": 16
+    },
+    {
+      "state": "open",
+      "title": "ci: run the checks before publishing a release",
+      "url": "https://github.com/zerodha/kite-cli/pull/155",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:03:07Z",
+      "additions": 17,
+      "deletions": 2
+    },
+    {
+      "state": "open",
+      "title": "ci: lint and run every test on Windows and macOS",
+      "url": "https://github.com/zerodha/kite-cli/pull/154",
+      "repo": "zerodha/kite-cli",
+      "date": "2026-12-25T13:03:01Z",
+      "additions": 12,
+      "deletions": 13
+    },
+    {
       "state": "merged",
       "title": "fix(graphics): correct bridgeShadowQuarter3Slope10-18 image IDs",
       "url": "https://github.com/OpenLoco/OpenLoco/pull/4132",
@@ -237,11 +318,11 @@
   ],
   "repos": [
     {
-      "name": "silentshorts",
-      "description": "",
-      "url": "https://github.com/DrunkTrader/silentshorts",
-      "homepage": null,
-      "language": "Python"
+      "name": "exchange-on-chip",
+      "description": "A stock exchange whose matching engine runs on an ESP32-S3. Fake money, real microcontroller.",
+      "url": "https://github.com/DrunkTrader/exchange-on-chip",
+      "homepage": "https://drunktrader.github.io/exchange-on-chip/",
+      "language": "C++"
     },
     {
       "name": "oxide",
@@ -258,8 +339,22 @@
       "language": null
     },
     {
-      "name": "pudding",
+      "name": "website",
+      "description": "my personal website to showcase projects and thoughts",
+      "url": "https://github.com/DrunkTrader/website",
+      "homepage": "https://drunktrader.dev",
+      "language": "Astro"
+    },
+    {
+      "name": "silentshorts",
       "description": "",
+      "url": "https://github.com/DrunkTrader/silentshorts",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "pudding",
+      "description": "Hold a key. Speak. Release. Clean text lands at your cursor, in any Windows app.",
       "url": "https://github.com/DrunkTrader/pudding",
       "homepage": null,
       "language": "JavaScript"
@@ -354,13 +449,6 @@
       "url": "https://github.com/DrunkTrader/crumb_clash",
       "homepage": null,
       "language": "JavaScript"
-    },
-    {
-      "name": "website",
-      "description": "my personal website to showcase projects and thoughts",
-      "url": "https://github.com/DrunkTrader/website",
-      "homepage": "https://drunktrader.dev",
-      "language": "CSS"
     },
     {
       "name": "cppbyexample",
