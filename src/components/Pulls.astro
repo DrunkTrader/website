@@ -46,11 +46,14 @@ const squares = ({ additions, deletions }: { additions: number; deletions: numbe
       <div>
         <a class="title cover" href={pull.url}>{pull.title}</a>
         <p>
-          <Icon name={pull.state} /><span class="sr">{pull.state}, </span>{pull.repo}
+          <span><Icon name={pull.state} /><span class="sr">{pull.state}, </span>{pull.repo}</span>
           <span class="diff"><ins>+{pull.additions}</ins><del>−{pull.deletions}</del>{squares(pull).map((kind) => <i class={kind} />)}</span>
         </p>
       </div>
-      <time class="meta" datetime={pull.date.slice(0, 10)}>{day(pull.date)}</time>
+      <div class="meta">
+        <time datetime={pull.date.slice(0, 10)}>{day(pull.date)}</time>
+        <b>#{pull.url.split('/').at(-1)}</b>
+      </div>
     </li>
   ))}
 </ul>

@@ -241,7 +241,9 @@ section > .note { margin-bottom: 0.75rem; }
 .pulls .logo { width: 2rem; height: 2rem; margin-top: 0.25rem; }
 .pulls .title { font-size: 0.875rem; }
 .pulls p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; font-family: var(--mono); font-size: 0.75rem; line-height: 1.7; }
-.pulls .icon { width: 0.8125rem; stroke-width: 2.25; }
+.pulls .meta { text-align: right; }
+.pulls .meta b { display: block; color: var(--fg); font-weight: 500; }
+.pulls .icon { display: inline; width: 0.8125rem; margin-right: 0.5rem; vertical-align: -0.125rem; stroke-width: 2.25; }
 .pulls .icon path { stroke-dasharray: 1; }
 .diff { display: inline-flex; align-items: center; gap: 0.375rem; }
 .diff :is(ins, del) { text-decoration: none; }
