@@ -32,4 +32,4 @@ Only `title` and `date` are required. `draft: true` hides a post from the live s
 | `npm run sync` | Fetches pull requests, the activity graph, repositories and project logos. Uses `GITHUB_TOKEN`, or your `gh` login |
 | `npm run build` | Checks types and builds into `dist/` |
 
-The deploy workflow runs `sync` and `build` on every push to `main` and about every half hour. GitHub often starts scheduled runs late, and turns them off after 60 days without activity in this repository. A push, or Run workflow on the Actions page, updates the site at once.
+The deploy workflow runs `sync` and `build` on every push to `main` and on a schedule. The schedule asks for every half hour, but GitHub skips most of those runs, so expect one every 4 to 8 hours. It also turns the schedule off after 60 days without activity in this repository. A push, or Run workflow on the Actions page, updates the site at once.

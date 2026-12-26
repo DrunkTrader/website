@@ -22,6 +22,9 @@ document.querySelector<HTMLButtonElement>('.theme')!.addEventListener('click', (
   });
 });
 
+/** Links that leave the site, and the resume, open in a new tab. */
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="http"], a[href^="/files/"]')) link.target = '_blank';
+
 /** Shows the time in New Delhi, for anyone deciding whether to message now. */
 const clock = document.querySelector('[data-clock]');
 if (clock) {

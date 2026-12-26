@@ -4,9 +4,9 @@ import { github } from '../site';
 import Icon from './Icon.astro';
 
 const filters = [
-  ['all', 'All', pulls.length],
   ['merged', 'Merged', count('merged')],
   ['open', 'Open', count('open')],
+  ['all', 'All', pulls.length],
 ] as const;
 const day = (date: string) => new Date(date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
@@ -28,7 +28,7 @@ const squares = ({ additions, deletions }: { additions: number; deletions: numbe
   <fieldset class="glide">
     <legend class="sr">Status</legend>
     {filters.map(([value, label, total]) => (
-      <label><input type="radio" name="state" value={value} checked={value === 'all'} /><span>{label} <small>{total}</small></span></label>
+      <label><input type="radio" name="state" value={value} checked={value === 'merged'} /><span>{label} <small>{total}</small></span></label>
     ))}
   </fieldset>
   <label class="select">

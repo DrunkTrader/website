@@ -1,6 +1,105 @@
 {
   "pulls": [
     {
+      "state": "open",
+      "title": "Describe the current host test suite in the testing guide",
+      "url": "https://github.com/openai/openai-live-esp32/pull/51",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:47:22Z",
+      "additions": 10,
+      "deletions": 7
+    },
+    {
+      "state": "open",
+      "title": "Share one implementation between the board preparation scripts",
+      "url": "https://github.com/openai/openai-live-esp32/pull/50",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:47:09Z",
+      "additions": 112,
+      "deletions": 113
+    },
+    {
+      "state": "open",
+      "title": "Run the host tests once, on every pull request",
+      "url": "https://github.com/openai/openai-live-esp32/pull/49",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:46:58Z",
+      "additions": 30,
+      "deletions": 14
+    },
+    {
+      "state": "open",
+      "title": "Find the peer dependencies next to the private directory",
+      "url": "https://github.com/openai/openai-live-esp32/pull/48",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:46:46Z",
+      "additions": 28,
+      "deletions": 19
+    },
+    {
+      "state": "open",
+      "title": "Log WebRTC delivery health during a call",
+      "url": "https://github.com/openai/openai-live-esp32/pull/47",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:46:34Z",
+      "additions": 12,
+      "deletions": 0
+    },
+    {
+      "state": "open",
+      "title": "Let applications choose the Live voice",
+      "url": "https://github.com/openai/openai-live-esp32/pull/46",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:46:21Z",
+      "additions": 8,
+      "deletions": 4
+    },
+    {
+      "state": "open",
+      "title": "Accept emoji and control characters in Wi-Fi names",
+      "url": "https://github.com/openai/openai-live-esp32/pull/45",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:46:09Z",
+      "additions": 35,
+      "deletions": 3
+    },
+    {
+      "state": "open",
+      "title": "Stop logging conversation text by default",
+      "url": "https://github.com/openai/openai-live-esp32/pull/44",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:45:57Z",
+      "additions": 20,
+      "deletions": 4
+    },
+    {
+      "state": "open",
+      "title": "Stop repeating TLS warmups on an unattended device",
+      "url": "https://github.com/openai/openai-live-esp32/pull/43",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:45:45Z",
+      "additions": 47,
+      "deletions": 6
+    },
+    {
+      "state": "open",
+      "title": "Accept Live events up to the size the SDP offer advertises",
+      "url": "https://github.com/openai/openai-live-esp32/pull/42",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:45:33Z",
+      "additions": 85,
+      "deletions": 17
+    },
+    {
+      "state": "open",
+      "title": "Keep a mute that arrives while a session is starting",
+      "url": "https://github.com/openai/openai-live-esp32/pull/41",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-26T11:45:20Z",
+      "additions": 8,
+      "deletions": 1
+    },
+    {
       "state": "merged",
       "title": "fix(tui): keep a failed order's message on screen",
       "url": "https://github.com/zerodha/kite-cli/pull/157",
@@ -264,20 +363,6 @@
   ],
   "repos": [
     {
-      "name": "website",
-      "description": "my personal website to showcase projects and thoughts",
-      "url": "https://github.com/DrunkTrader/website",
-      "homepage": "https://drunktrader.dev",
-      "language": "Astro"
-    },
-    {
-      "name": "exchange-on-chip",
-      "description": "A stock exchange whose matching engine runs on an ESP32-S3. Fake money, real microcontroller.",
-      "url": "https://github.com/DrunkTrader/exchange-on-chip",
-      "homepage": "https://drunktrader.github.io/exchange-on-chip/",
-      "language": "C++"
-    },
-    {
       "name": "oxide",
       "description": "A local native workspace for notes and searchable screenshots, with a user-controlled recording-exclusion toggle on Windows.",
       "url": "https://github.com/DrunkTrader/oxide",
@@ -290,6 +375,20 @@
       "url": "https://github.com/DrunkTrader/drunktrader",
       "homepage": null,
       "language": null
+    },
+    {
+      "name": "website",
+      "description": "my personal website to showcase projects and thoughts",
+      "url": "https://github.com/DrunkTrader/website",
+      "homepage": "https://drunktrader.dev",
+      "language": "Astro"
+    },
+    {
+      "name": "exchange-on-chip",
+      "description": "A stock exchange whose matching engine runs on an ESP32-S3. Fake money, real microcontroller.",
+      "url": "https://github.com/DrunkTrader/exchange-on-chip",
+      "homepage": "https://drunktrader.github.io/exchange-on-chip/",
+      "language": "C++"
     },
     {
       "name": "silentshorts",
