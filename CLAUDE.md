@@ -16,6 +16,7 @@ Portfolio and blog for drunktrader.dev. Static Astro site, no UI framework, no t
 
 - A push to `main` deploys.
 - Open source lists merged and open pull requests to other people's projects. Never list DrunkTrader or ShogunLabs repositories there.
+- A closed pull request counts as merged only when a maintainer's merged one carries its commits. `sync` finds those, and the row links to both.
 - The activity graph is GitHub's own calendar and does count them. Keep its caption saying so.
 - Keep `/posts/<slug>/` and `/posts/atom.xml` stable. Old Zola URLs redirect from `astro.config.ts`.
 - Content must work without JavaScript and with reduced motion.

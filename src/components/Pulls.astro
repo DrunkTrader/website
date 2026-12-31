@@ -10,6 +10,8 @@ const filters = [
 ] as const;
 const day = (date: string) => new Date(date).toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
+const number = (url: string) => `#${url.split('/').at(-1)}`;
+
 const merged = pulls.filter((pull) => pull.state === 'merged').map((pull) => ownerOf(pull.repo));
 const owners = [...new Set(merged)];
 const named = owners.slice(0, 3);
@@ -48,11 +50,12 @@ const squares = ({ additions, deletions }: { additions: number; deletions: numbe
         <p>
           <span><Icon name={pull.state} /><span class="sr">{pull.state}, </span>{pull.repo}</span>
           <span class="diff"><ins>+{pull.additions}</ins><del>−{pull.deletions}</del>{squares(pull).map((kind) => <i class={kind} />)}</span>
+          {pull.via && <a class="via" href={pull.via}>merged through {number(pull.via)}</a>}
         </p>
       </div>
       <div class="meta">
         <time datetime={pull.date.slice(0, 10)}>{day(pull.date)}</time>
-        <b>#{pull.url.split('/').at(-1)}</b>
+        <b>{number(pull.url)}</b>
       </div>
     </li>
   ))}

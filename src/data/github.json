@@ -1,13 +1,164 @@
 {
   "pulls": [
     {
+      "state": "merged",
+      "title": "Run the host tests once, on every pull request",
+      "url": "https://github.com/openai/openai-live-esp32/pull/49",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-31T02:49:52Z",
+      "additions": 30,
+      "deletions": 14,
+      "via": "https://github.com/openai/openai-live-esp32/pull/81"
+    },
+    {
+      "state": "merged",
+      "title": "Stop repeating TLS warmups on an unattended device",
+      "url": "https://github.com/openai/openai-live-esp32/pull/43",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-31T02:42:56Z",
+      "additions": 47,
+      "deletions": 6,
+      "via": "https://github.com/openai/openai-live-esp32/pull/80"
+    },
+    {
+      "state": "merged",
+      "title": "Accept Live events up to the size the SDP offer advertises",
+      "url": "https://github.com/openai/openai-live-esp32/pull/42",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-31T01:38:01Z",
+      "additions": 85,
+      "deletions": 17,
+      "via": "https://github.com/openai/openai-live-esp32/pull/76"
+    },
+    {
+      "state": "merged",
+      "title": "Stop logging conversation text by default",
+      "url": "https://github.com/openai/openai-live-esp32/pull/44",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-31T01:23:59Z",
+      "additions": 20,
+      "deletions": 4,
+      "via": "https://github.com/openai/openai-live-esp32/pull/75"
+    },
+    {
+      "state": "merged",
+      "title": "Keep a mute that arrives while a session is starting",
+      "url": "https://github.com/openai/openai-live-esp32/pull/41",
+      "repo": "openai/openai-live-esp32",
+      "date": "2026-12-31T01:11:56Z",
+      "additions": 8,
+      "deletions": 1,
+      "via": "https://github.com/openai/openai-live-esp32/pull/74"
+    },
+    {
+      "state": "open",
+      "title": "Report empty views instead of opening them",
+      "url": "https://github.com/qualcomm/dmfx/pull/19",
+      "repo": "qualcomm/dmfx",
+      "date": "2026-12-30T12:56:58Z",
+      "additions": 317,
+      "deletions": 45,
+      "via": null
+    },
+    {
+      "state": "open",
+      "title": "Prepare diff table data once on creation",
+      "url": "https://github.com/qualcomm/dmfx/pull/18",
+      "repo": "qualcomm/dmfx",
+      "date": "2026-12-30T12:21:22Z",
+      "additions": 0,
+      "deletions": 3,
+      "via": null
+    },
+    {
+      "state": "open",
+      "title": "Keep existing files when dmfx-query -o fails",
+      "url": "https://github.com/qualcomm/dmfx/pull/17",
+      "repo": "qualcomm/dmfx",
+      "date": "2026-12-30T12:21:16Z",
+      "additions": 146,
+      "deletions": 13,
+      "via": null
+    },
+    {
+      "state": "open",
+      "title": "Convert text maps with standard ELF section types",
+      "url": "https://github.com/qualcomm/dmfx/pull/16",
+      "repo": "qualcomm/dmfx",
+      "date": "2026-12-30T12:21:10Z",
+      "additions": 57,
+      "deletions": 0,
+      "via": null
+    },
+    {
+      "state": "merged",
+      "title": "Fix crash opening Output Sections without output sections",
+      "url": "https://github.com/qualcomm/dmfx/pull/7",
+      "repo": "qualcomm/dmfx",
+      "date": "2026-12-30T12:13:13Z",
+      "additions": 68,
+      "deletions": 4,
+      "via": null
+    },
+    {
+      "state": "merged",
+      "title": "Allow long symbol names in the binary map string table",
+      "url": "https://github.com/qualcomm/dmfx/pull/8",
+      "repo": "qualcomm/dmfx",
+      "date": "2026-12-30T11:50:35Z",
+      "additions": 56,
+      "deletions": 10,
+      "via": null
+    },
+    {
+      "state": "merged",
+      "title": "Fix Build Size Diff and padding table cell text",
+      "url": "https://github.com/qualcomm/dmfx/pull/6",
+      "repo": "qualcomm/dmfx",
+      "date": "2026-12-30T11:34:21Z",
+      "additions": 89,
+      "deletions": 5,
+      "via": null
+    },
+    {
+      "state": "merged",
+      "title": "test(hooks): check the hook path's agent list against the supported agents",
+      "url": "https://github.com/FailproofAI/failproofai/pull/1218",
+      "repo": "FailproofAI/failproofai",
+      "date": "2026-12-30T06:30:04Z",
+      "additions": 46,
+      "deletions": 0,
+      "via": null
+    },
+    {
+      "state": "open",
+      "title": "fix(hooks): stop a silent telemetry endpoint from stalling tool calls",
+      "url": "https://github.com/FailproofAI/failproofai/pull/1217",
+      "repo": "FailproofAI/failproofai",
+      "date": "2026-12-26T20:22:08Z",
+      "additions": 119,
+      "deletions": 41,
+      "via": null
+    },
+    {
+      "state": "open",
+      "title": "fix(hooks): run every local policy when two share a name",
+      "url": "https://github.com/FailproofAI/failproofai/pull/1216",
+      "repo": "FailproofAI/failproofai",
+      "date": "2026-12-26T20:22:05Z",
+      "additions": 200,
+      "deletions": 23,
+      "via": null
+    },
+    {
       "state": "open",
       "title": "Describe the current host test suite in the testing guide",
       "url": "https://github.com/openai/openai-live-esp32/pull/51",
       "repo": "openai/openai-live-esp32",
       "date": "2026-12-26T11:47:22Z",
       "additions": 10,
-      "deletions": 7
+      "deletions": 7,
+      "via": null
     },
     {
       "state": "open",
@@ -16,16 +167,8 @@
       "repo": "openai/openai-live-esp32",
       "date": "2026-12-26T11:47:09Z",
       "additions": 112,
-      "deletions": 113
-    },
-    {
-      "state": "open",
-      "title": "Run the host tests once, on every pull request",
-      "url": "https://github.com/openai/openai-live-esp32/pull/49",
-      "repo": "openai/openai-live-esp32",
-      "date": "2026-12-26T11:46:58Z",
-      "additions": 30,
-      "deletions": 14
+      "deletions": 113,
+      "via": null
     },
     {
       "state": "open",
@@ -34,7 +177,8 @@
       "repo": "openai/openai-live-esp32",
       "date": "2026-12-26T11:46:46Z",
       "additions": 28,
-      "deletions": 19
+      "deletions": 19,
+      "via": null
     },
     {
       "state": "open",
@@ -43,7 +187,8 @@
       "repo": "openai/openai-live-esp32",
       "date": "2026-12-26T11:46:34Z",
       "additions": 12,
-      "deletions": 0
+      "deletions": 0,
+      "via": null
     },
     {
       "state": "open",
@@ -52,7 +197,8 @@
       "repo": "openai/openai-live-esp32",
       "date": "2026-12-26T11:46:21Z",
       "additions": 8,
-      "deletions": 4
+      "deletions": 4,
+      "via": null
     },
     {
       "state": "open",
@@ -61,43 +207,8 @@
       "repo": "openai/openai-live-esp32",
       "date": "2026-12-26T11:46:09Z",
       "additions": 35,
-      "deletions": 3
-    },
-    {
-      "state": "open",
-      "title": "Stop logging conversation text by default",
-      "url": "https://github.com/openai/openai-live-esp32/pull/44",
-      "repo": "openai/openai-live-esp32",
-      "date": "2026-12-26T11:45:57Z",
-      "additions": 20,
-      "deletions": 4
-    },
-    {
-      "state": "open",
-      "title": "Stop repeating TLS warmups on an unattended device",
-      "url": "https://github.com/openai/openai-live-esp32/pull/43",
-      "repo": "openai/openai-live-esp32",
-      "date": "2026-12-26T11:45:45Z",
-      "additions": 47,
-      "deletions": 6
-    },
-    {
-      "state": "open",
-      "title": "Accept Live events up to the size the SDP offer advertises",
-      "url": "https://github.com/openai/openai-live-esp32/pull/42",
-      "repo": "openai/openai-live-esp32",
-      "date": "2026-12-26T11:45:33Z",
-      "additions": 85,
-      "deletions": 17
-    },
-    {
-      "state": "open",
-      "title": "Keep a mute that arrives while a session is starting",
-      "url": "https://github.com/openai/openai-live-esp32/pull/41",
-      "repo": "openai/openai-live-esp32",
-      "date": "2026-12-26T11:45:20Z",
-      "additions": 8,
-      "deletions": 1
+      "deletions": 3,
+      "via": null
     },
     {
       "state": "merged",
@@ -106,7 +217,8 @@
       "repo": "zerodha/kite-cli",
       "date": "2026-12-25T14:44:16Z",
       "additions": 142,
-      "deletions": 17
+      "deletions": 17,
+      "via": null
     },
     {
       "state": "merged",
@@ -115,7 +227,8 @@
       "repo": "zerodha/kite-cli",
       "date": "2026-12-25T14:40:07Z",
       "additions": 465,
-      "deletions": 8
+      "deletions": 8,
+      "via": null
     },
     {
       "state": "merged",
@@ -124,7 +237,8 @@
       "repo": "zerodha/kite-cli",
       "date": "2026-12-25T14:33:32Z",
       "additions": 75,
-      "deletions": 16
+      "deletions": 16,
+      "via": null
     },
     {
       "state": "merged",
@@ -133,7 +247,8 @@
       "repo": "OpenLoco/OpenLoco",
       "date": "2026-12-19T07:24:29Z",
       "additions": 9,
-      "deletions": 9
+      "deletions": 9,
+      "via": null
     },
     {
       "state": "open",
@@ -142,7 +257,8 @@
       "repo": "precice/precice",
       "date": "2026-12-02T19:31:42Z",
       "additions": 140,
-      "deletions": 0
+      "deletions": 0,
+      "via": null
     },
     {
       "state": "merged",
@@ -151,7 +267,8 @@
       "repo": "ros-controls/ros2_control",
       "date": "2026-12-02T09:10:10Z",
       "additions": 35,
-      "deletions": 17
+      "deletions": 17,
+      "via": null
     },
     {
       "state": "open",
@@ -160,7 +277,8 @@
       "repo": "precice/precice",
       "date": "2026-11-30T17:26:06Z",
       "additions": 0,
-      "deletions": 4
+      "deletions": 4,
+      "via": null
     },
     {
       "state": "open",
@@ -169,7 +287,8 @@
       "repo": "OpenLoco/OpenLoco",
       "date": "2026-11-26T12:43:23Z",
       "additions": 7,
-      "deletions": 1
+      "deletions": 1,
+      "via": null
     },
     {
       "state": "open",
@@ -178,7 +297,8 @@
       "repo": "ayuugoyal/deskpanel",
       "date": "2026-11-24T11:01:49Z",
       "additions": 118,
-      "deletions": 17
+      "deletions": 17,
+      "via": null
     },
     {
       "state": "merged",
@@ -187,7 +307,8 @@
       "repo": "iamd3vil/blobasaur",
       "date": "2026-11-22T08:21:04Z",
       "additions": 142,
-      "deletions": 38
+      "deletions": 38,
+      "via": null
     },
     {
       "state": "open",
@@ -196,7 +317,8 @@
       "repo": "zerodha/kiteconnect-rs",
       "date": "2026-10-26T15:59:40Z",
       "additions": 506,
-      "deletions": 59
+      "deletions": 59,
+      "via": null
     },
     {
       "state": "open",
@@ -205,7 +327,8 @@
       "repo": "NVIDIA/cuda-rust",
       "date": "2026-10-24T13:20:47Z",
       "additions": 18,
-      "deletions": 1
+      "deletions": 1,
+      "via": null
     },
     {
       "state": "open",
@@ -214,7 +337,8 @@
       "repo": "zerodha/kaf-relay",
       "date": "2026-10-24T06:29:33Z",
       "additions": 734,
-      "deletions": 149
+      "deletions": 149,
+      "via": null
     },
     {
       "state": "merged",
@@ -223,7 +347,8 @@
       "repo": "Garudex-Labs/caracal",
       "date": "2026-10-16T06:15:07Z",
       "additions": 346,
-      "deletions": 15
+      "deletions": 15,
+      "via": null
     },
     {
       "state": "open",
@@ -232,7 +357,8 @@
       "repo": "axumstart/axumstart",
       "date": "2026-10-13T06:42:46Z",
       "additions": 4119,
-      "deletions": 2055
+      "deletions": 2055,
+      "via": null
     },
     {
       "state": "merged",
@@ -241,7 +367,8 @@
       "repo": "aardappel/lobster",
       "date": "2026-10-08T21:06:12Z",
       "additions": 2,
-      "deletions": 2
+      "deletions": 2,
+      "via": null
     },
     {
       "state": "merged",
@@ -250,7 +377,8 @@
       "repo": "aardappel/lobster",
       "date": "2026-10-08T21:05:33Z",
       "additions": 0,
-      "deletions": 1
+      "deletions": 1,
+      "via": null
     },
     {
       "state": "open",
@@ -258,8 +386,9 @@
       "url": "https://github.com/sugarlabs/musicblocks/pull/9308",
       "repo": "sugarlabs/musicblocks",
       "date": "2026-10-07T14:01:56Z",
-      "additions": 20,
-      "deletions": 15
+      "additions": 432,
+      "deletions": 36,
+      "via": null
     },
     {
       "state": "open",
@@ -268,7 +397,8 @@
       "repo": "sugarlabs/musicblocks",
       "date": "2026-10-07T13:04:02Z",
       "additions": 2,
-      "deletions": 2
+      "deletions": 2,
+      "via": null
     },
     {
       "state": "open",
@@ -277,7 +407,8 @@
       "repo": "sugarlabs/musicblocks",
       "date": "2026-10-07T12:49:31Z",
       "additions": 55,
-      "deletions": 8
+      "deletions": 8,
+      "via": null
     },
     {
       "state": "merged",
@@ -286,7 +417,8 @@
       "repo": "knadh/pkg.bot",
       "date": "2026-10-06T17:40:23Z",
       "additions": 31,
-      "deletions": 1
+      "deletions": 1,
+      "via": null
     },
     {
       "state": "merged",
@@ -295,7 +427,8 @@
       "repo": "knadh/pkg.bot",
       "date": "2026-09-18T16:57:22Z",
       "additions": 2,
-      "deletions": 1
+      "deletions": 1,
+      "via": null
     },
     {
       "state": "merged",
@@ -304,7 +437,8 @@
       "repo": "knadh/pkg.bot",
       "date": "2026-09-18T16:56:45Z",
       "additions": 21,
-      "deletions": 0
+      "deletions": 0,
+      "via": null
     },
     {
       "state": "merged",
@@ -313,7 +447,8 @@
       "repo": "knadh/pkg.bot",
       "date": "2026-09-16T15:57:27Z",
       "additions": 1,
-      "deletions": 1
+      "deletions": 1,
+      "via": null
     },
     {
       "state": "open",
@@ -322,7 +457,8 @@
       "repo": "zerodha/cppkiteconnect",
       "date": "2026-09-14T15:51:48Z",
       "additions": 75,
-      "deletions": 9
+      "deletions": 9,
+      "via": null
     },
     {
       "state": "open",
@@ -331,7 +467,8 @@
       "repo": "ASCorreia/solana-fall-vault",
       "date": "2026-09-03T13:13:32Z",
       "additions": 157,
-      "deletions": 52
+      "deletions": 52,
+      "via": null
     },
     {
       "state": "open",
@@ -340,7 +477,8 @@
       "repo": "rushindrasinha/youtube-shorts-pipeline",
       "date": "2026-07-03T13:47:31Z",
       "additions": 18,
-      "deletions": 39
+      "deletions": 39,
+      "via": null
     },
     {
       "state": "merged",
@@ -349,7 +487,8 @@
       "repo": "ton-society/grants-and-bounties",
       "date": "2025-05-02T07:00:33Z",
       "additions": 17,
-      "deletions": 14
+      "deletions": 14,
+      "via": null
     },
     {
       "state": "open",
@@ -358,23 +497,31 @@
       "repo": "nari-labs/dia",
       "date": "2025-04-24T14:11:31Z",
       "additions": 8,
-      "deletions": 8
+      "deletions": 8,
+      "via": null
     }
   ],
   "repos": [
-    {
-      "name": "oxide",
-      "description": "A local native workspace for notes and searchable screenshots, with a user-controlled recording-exclusion toggle on Windows.",
-      "url": "https://github.com/DrunkTrader/oxide",
-      "homepage": null,
-      "language": "Rust"
-    },
     {
       "name": "drunktrader",
       "description": "readme.md file for github profile design for better visuals.",
       "url": "https://github.com/DrunkTrader/drunktrader",
       "homepage": null,
       "language": null
+    },
+    {
+      "name": "silentshorts",
+      "description": "",
+      "url": "https://github.com/DrunkTrader/silentshorts",
+      "homepage": null,
+      "language": "Python"
+    },
+    {
+      "name": "oxide",
+      "description": "A local native workspace for notes and searchable screenshots, with a user-controlled recording-exclusion toggle on Windows.",
+      "url": "https://github.com/DrunkTrader/oxide",
+      "homepage": null,
+      "language": "Rust"
     },
     {
       "name": "website",
@@ -389,13 +536,6 @@
       "url": "https://github.com/DrunkTrader/exchange-on-chip",
       "homepage": "https://drunktrader.github.io/exchange-on-chip/",
       "language": "C++"
-    },
-    {
-      "name": "silentshorts",
-      "description": "",
-      "url": "https://github.com/DrunkTrader/silentshorts",
-      "homepage": null,
-      "language": "Python"
     },
     {
       "name": "pudding",

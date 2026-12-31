@@ -245,6 +245,7 @@ section > .note { margin-bottom: 0.75rem; }
 .pulls .meta b { display: block; color: var(--fg); font-weight: 500; }
 .pulls .icon { display: inline; width: 0.8125rem; margin-right: 0.5rem; vertical-align: -0.125rem; stroke-width: 2.25; }
 .pulls .icon path { stroke-dasharray: 1; }
+.pulls .via { position: relative; z-index: 1; }
 .diff { display: inline-flex; align-items: center; gap: 0.375rem; }
 .diff :is(ins, del) { text-decoration: none; }
 .diff ins { color: var(--green); }
